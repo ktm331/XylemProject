@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "legacy_build": "9d11d5220a02d5c8cf0c443c7f26aca6c6a7bc219fd5c8e8fc3f40572951edb6",
+  "legacy_build": "6ac74b10700f0e223e33098750a1b11d43a1bc6e0d715285d3bd6068e0c889cd",
   "snapshot_id": "a5c732f77491f35f70bd510bbc30058e6a7232c0eb6bd694ba9ce30f3c50809d",
   "sha256": {
     "atlas.css": "e8fde45736640e720a36dae7f696af7a3b53360e1c96ab722d176de04d13d2ab",
@@ -19,5 +19,5 @@
     "worker.mjs": "eb3059136ea548fdf2ccac615f6013cd1ffc19843f7b4f8f77bd9140ebec63ca",
     "workspace.mjs": "8b2f664af3f9a36fb8fd720d761feb514dfa111276e9ffb43c97c959dd2faf49"
   },
-  "id": "7e5926a6824a5954634a049be4ba8be6acad2fbcdfb4ee6b079d37fef9fb0e4e"
+  "id": "1797fe52ecc221aef1a884bd6c0e2f4410b53c7ed96da1366df0b8f33f955b3a"
 }

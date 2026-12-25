@@ -192,3 +192,6 @@ th.num, td.num { text-align: right; }
 th button { border: 0; background: none; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; padding: 0; }
 .system-link { border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; padding: 2px 0; }
 .map-status { padding: 10px 12px; margin-bottom: 10px; border-left: 3px solid var(--risk); background: #fff3da; font-size: 13px; }
+
+#mul { min-height: 24px; }
+#tabbody details > summary { min-height: 24px; padding-block: 4px; }
