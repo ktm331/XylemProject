@@ -12,7 +12,7 @@ assert.ok(AXE && fs.existsSync(AXE), 'Set XYLEM_AXE to installed axe.min.js');
 fs.mkdirSync(OUT,{recursive:true});
 const results={started:new Date().toISOString(),scope:'Browser automation, DOM mutations and computed layout; no physical phone, native zoom or spoken screen-reader testing.',checks:[],scans:[],browsers:[]};
 const check=async(name,fn)=>{try{results.checks.push({name,status:'PASS',evidence:await fn()});}catch(e){results.checks.push({name,status:'FAIL',error:e.stack});}fs.writeFileSync(path.join(OUT,'progress.json'),JSON.stringify(results,null,2));console.log(results.checks.at(-1).status+' '+name);};
-async function ready(page,hash='') {await page.goto(URL+'/?accessibility='+Date.now()+hash);await page.waitForFunction(()=>window.__xylem);}
+async function ready(page,hash='') {await page.goto(URL+'/?accessibility='+Date.now()+hash,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__xylem);}
 async function settled(page) {await page.waitForFunction(()=>['b','l','h','v','a','r','c','m'].every(k=>new URLSearchParams(location.hash.slice(1)).get(k)===String(__xylem.st[k])));}
 async function control(page,id,value) {await page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},String(value));await settled(page);}
 async function scan(page,label) {
@@ -26,10 +26,11 @@ async function scan(page,label) {
 async function observe(page) {await page.evaluate(()=>{window.a11yMessages=[];new MutationObserver(()=>{const text=document.querySelector('#resultStatus').textContent;if(text) a11yMessages.push(text);}).observe(document.querySelector('#resultStatus'),{childList:true,subtree:true,characterData:true});});}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
-for(const channel of ['chrome','msedge']) {
- const browser=await chromium.launch({channel,headless:true});results.browsers.push({channel,version:browser.version()});
+for(const channel of (process.env.XYLEM_CHROMIUM ? ['chromium'] : ['chrome','msedge'])) {
+ const browser=await chromium.launch({...(process.env.XYLEM_CHROMIUM?{executablePath:process.env.XYLEM_CHROMIUM}:{channel}),headless:true});results.browsers.push({channel,version:browser.version()});
  const context=await browser.newContext({viewport:{width:1280,height:1024},acceptDownloads:true});
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/,r=>r.abort('internetdisconnected'));
  await page.route('**/styles/liberty',r=>r.fulfill({status:503,body:'Deliberate semantic-test fallback'}));
  await ready(page);await page.locator('[data-view="2d"]').click();
  await check(channel+' default axe',()=>scan(page,channel+'-default'));
