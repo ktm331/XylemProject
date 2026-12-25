@@ -1,3 +1,4 @@
+import {ESTIMATE_METHODS,componentTotal} from './scope-pricing.mjs';
 // EquiFlow local scope ledger. Frozen snapshot data is read-only.
 export const VERSION = 1;
 export const MODEL = 'scope-highs-milp-v2';
@@ -5,7 +6,7 @@ const HISTORICAL_MODEL = 'scope-exact-v1';
 export const STAGES = ['identified','scoping','feasibility','planning/design','application','agreement','construction','commissioning','completion/monitoring','on hold','canceled'];
 export const KINDS = ['planning','interim water','treatment','distribution','storage','connection','source','operations','other'];
 export const FUNDS = ['unknown','potential','applied','under review','awarded','executed/committed','disbursement','closed','withdrawn'];
-export const TYPES = ['grant','loan','local contribution','principal forgiveness'];
+export const TYPES = ['grant','loan','local contribution','principal forgiveness','unknown'];
 export const uid = () => crypto.randomUUID();
 export const now = () => new Date().toISOString();
 export const isMoney = n => Number.isSafeInteger(n) && n >= 0 && n <= 1e12;
@@ -34,10 +35,21 @@ export function validateStore(s, ids, snapshotId) {
     assert(nonempty(p.id,100)&&nonempty(p.name,200)&&Array.isArray(p.systems)&&p.systems.length>0&&unique(p.systems)&&p.systems.every(id=>ids.has(id)),'Invalid project or system match.');
     assert(KINDS.includes(p.kind)&&STAGES.includes(p.stage)&&typeof p.excluded==='boolean'&&typeof p.note==='string','Invalid stage or scope.');
     assert(Array.isArray(p.evidence)&&p.evidence.every(validEvidence),'Invalid evidence.');
-    assert(p.cost===null || (isMoney(p.cost.low)&&isMoney(p.cost.base)&&isMoney(p.cost.high)&&p.cost.low<=p.cost.base&&p.cost.base<=p.cost.high&&year(p.cost.year)&&p.cost.currency==='USD'&&safeURL(p.cost.source)),'Cost must have ordered USD range, price year and source.');
+    if(p.cost!==null){
+      const {low,base,high}=p.cost;
+      assert(isMoney(base)&&(low===null||isMoney(low)&&low<=base)&&(high===null||isMoney(high)&&high>=base)
+        &&(p.cost.year===null||year(p.cost.year))&&p.cost.currency==='USD'&&safeURL(p.cost.source),'Cost must have an ordered USD estimate and an evidence source.');
+      if(p.cost.method!==undefined){
+        assert(Object.hasOwn(ESTIMATE_METHODS,p.cost.method)&&nonempty(p.cost.scope,500)
+          &&(p.cost.sourceDate===null||validDate(p.cost.sourceDate))&&['reviewed','unverified'].includes(p.cost.reviewStatus),'Invalid estimate provenance.');
+        if(p.cost.method==='components')assert(componentTotal(p.cost.components)===base,'Component total must reconcile to the base estimate.');
+      }
+    }
     assert(Array.isArray(p.alternatives)&&unique(p.alternatives.map(a=>a.id)),'Invalid alternatives.');
-    for(const a of p.alternatives) assert(nonempty(a.id)&&nonempty(a.name,200)&&isMoney(a.capex)&&isMoney(a.opex)&&isMoney(a.renewal)&&isMoney(a.salvage)&&Number.isInteger(a.renewalYear)&&a.renewalYear>=0&&a.renewalYear<=100&&Number.isInteger(a.life)&&a.life>0&&a.life<=100&&year(a.year)&&safeURL(a.source),'Invalid alternative.');
-    assert(Array.isArray(p.readiness)&&p.readiness.every(r=>nonempty(r.label)&&['unknown','reviewed','not met'].includes(r.state)&&typeof r.note==='string'),'Invalid readiness record.');
+    for(const a of p.alternatives) assert(nonempty(a.id)&&nonempty(a.name,200)&&
+      [a.capex,a.opex,a.renewal,a.salvage].every(v=>v===null||isMoney(v))&&
+      (a.renewalYear===null||Number.isInteger(a.renewalYear)&&a.renewalYear>=0&&a.renewalYear<=100)&&
+      (a.life===null||Number.isInteger(a.life)&&a.life>0&&a.life<=100)&&(a.year===null||year(a.year))&&safeURL(a.source),'Invalid alternative.');
     if(p.planning!==undefined) {
       const q=p.planning;
       assert(q && Object.keys(q).every(k=>['schedule','eligiblePrograms','requires','exclusiveGroups'].includes(k)),'Invalid planning options.');
@@ -51,12 +63,12 @@ export function validateStore(s, ids, snapshotId) {
     }
     if(p.outcomes!==undefined) assert(Array.isArray(p.outcomes)&&p.outcomes.every(o=>nonempty(o.measure)&&nonempty(o.unit)&&finite(o.baseline,-1e12,1e12)&&finite(o.followup,-1e12,1e12)&&validDate(o.date)&&safeURL(o.source)),'Invalid observed outcome.');
   }
-  assert(unique(s.agreements.map(a=>a.id)),'Duplicate agreement IDs.');
+  assert(unique(s.agreements.map(a=>a.id.toUpperCase())),'Duplicate agreement IDs.');
   for(const a of s.agreements) {
     assert(nonempty(a.id,100)&&TYPES.includes(a.type)&&Array.isArray(a.revisions)&&a.revisions.length>0,'Invalid agreement.');
     let prev=0, priorDate='';
     for(const r of a.revisions){
-      assert(Number.isInteger(r.seq)&&r.seq===prev+1&&isMoney(r.total)&&year(r.year)&&r.currency==='USD'&&FUNDS.includes(r.status)&&validDate(r.date)&&safeURL(r.source)&&typeof r.reviewed==='boolean'&&nonempty(r.reviewer,100),'Invalid agreement revision.');
+      assert(Number.isInteger(r.seq)&&r.seq===prev+1&&isMoney(r.total)&&(r.year===null||year(r.year))&&r.currency==='USD'&&FUNDS.includes(r.status)&&validDate(r.date)&&safeURL(r.source)&&typeof r.reviewed==='boolean'&&nonempty(r.reviewer,100),'Invalid agreement revision.');
       assert(Array.isArray(r.allocations)&&unique(r.allocations.map(x=>x.projectId))&&r.allocations.every(x=>pids.has(x.projectId)&&isMoney(x.amount)),'Invalid scope allocation.');
       assert(r.allocations.reduce((n,x)=>n+x.amount,0)<=r.total,'Shared agreement allocated above net total.');
       assert(r.date>=priorDate,'Revision effective dates must not decrease.');priorDate=r.date;prev=r.seq;
@@ -80,7 +92,7 @@ export function finance(p, agreements, costCase='base') {
     if(!x) continue;matchedRecords++;
     if(r.status==='withdrawn') continue;
     if(!r.reviewed){unreviewed+=x.amount;continue;}
-    if(!p.cost||r.year!==p.cost.year){unmatchedYear+=x.amount;continue;}
+    if(!p.cost||p.cost.year===null||r.year!==p.cost.year){unmatchedYear+=x.amount;continue;}
     if(['executed/committed','disbursement'].includes(r.status)){
       committed+=x.amount; if(a.type==='loan')debt+=x.amount;
     } else if(['potential','applied','under review','awarded'].includes(r.status)) pending+=x.amount;
@@ -95,6 +107,8 @@ export function audit(store,actor,action,target,before,after,rationale) {
 }
 export function lifecycle(a, rate, horizon) {
   assert(finite(rate,0,1)&&Number.isInteger(horizon)&&horizon>0&&horizon<=100,'Invalid lifecycle assumptions.');
+  if([a.capex,a.opex,a.renewal,a.salvage,a.renewalYear,a.life].some(value=>value==null))
+    return {pv:null,annual:null,reason:'Lifecycle inputs incomplete'};
   // One-time capex at t=0, annual O&M, scheduled renewal, salvage at horizon.
   assert(horizon<=a.life || (a.renewal>0 && a.renewalYear>0 && a.renewalYear<=a.life && horizon<=a.life+a.renewalYear),'Horizon exceeds documented service life / renewal coverage.');
   let pv=a.capex;
@@ -122,7 +136,7 @@ export function scopeCandidates(store,systems,costCase,priceYear,eligibleStages)
     },0);
     const readinessScore=p.readiness.filter(r=>r.state==='reviewed').length;
     const regions=new Set(members.map(s=>s.county).filter(Boolean));
-    let reason=p.excluded?'Tracked/excluded scope':!eligibleStages.includes(p.stage)?'Stage not eligible':!p.cost?'Unknown scope cost':p.cost.year!==priceYear?'Price year differs':f.unmatchedYear||f.unreviewed||f.unknown?'Unresolved financing':f.gap===0?'No new financing gap':null;
+    let reason=p.excluded?'Tracked/excluded scope':!eligibleStages.includes(p.stage)?'Stage not eligible':!p.cost?'Unknown scope cost':f.cost===null?'Unknown scope cost for this case':p.cost.reviewStatus==='unverified'?'Cost evidence unreviewed':p.cost.year===null?'Price basis unknown':p.cost.year!==priceYear?'Price year differs':f.unmatchedYear||f.unreviewed||f.unknown?'Unresolved financing':f.gap===0?'No new financing gap':null;
     return {id:p.id,name:p.name,systems:p.systems,cost:f.gap,score,population,reason,finance:f,
       equityScore,readinessScore,small:members.every(s=>s.conn!=null&&s.conn<=500),
       region:regions.size===1?[...regions][0]:null,...(p.planning??{})};

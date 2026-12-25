@@ -1,5 +1,6 @@
-import {hash, validateStore} from './domain.mjs';
+import {hash, validateStore, safeURL, isMoney, validDate} from './domain.mjs';
 import {validateGeometry} from './imports.mjs';
+import {corridorMetrics} from './connections.mjs';
 
 const DB = 'equiflow-workspaces';
 const SCHEMA = 1;
@@ -60,6 +61,7 @@ export async function validateAndMigrate(raw, snapshotId, baseIds) {
   s.geometry??=[];
   s.imports??=[];
   s.opportunities??=[];
+  s.corridors??=[];
   if(!['california','custom'].includes(s.inventoryBase)||!Array.isArray(s.registry)||!Array.isArray(s.geometry)||
     !Array.isArray(s.imports)||!Array.isArray(s.opportunities)||s.registry.length>10000||s.geometry.length>10000) {
     throw Error('Invalid workspace inventory format.');
@@ -86,6 +88,18 @@ export async function validateAndMigrate(raw, snapshotId, baseIds) {
     featureIds.add(id);
   }
   validateStore(s,ids,snapshotId);
+  const projectIds=new Set(s.projects.map(p=>p.id));
+  if(s.opportunities.some(o=>!projectIds.has(o.projectId)||!o.beneficiaries?.every(id=>ids.has(id))||
+    !safeURL(o.source)||!validDate(o.sourceDate)||!isMoney(o.amount)))throw Error('Invalid funding-list evidence.');
+  if(!Array.isArray(s.corridors)||s.corridors.length>300||new Set(s.corridors.map(r=>r.id)).size!==s.corridors.length)
+    throw Error('Invalid corridor collection.');
+  for(const route of s.corridors){
+    if(!ids.has(route.origin)||!safeURL(route.source)||!validDate(route.date)||
+      (route.cost!==null&&(!isMoney(route.cost.amount)||!Number.isInteger(route.cost.year)||!safeURL(route.cost.source)))||
+      (route.geometry?.coordinates?.some(p=>p?.length===3)&&!route.elevationBasis?.trim()))throw Error('Invalid corridor evidence.');
+    corridorMetrics(route.geometry);
+  }
+
   for(const receipt of s.scenarios) {
     if(await hash(receipt.inputs)!==receipt.scenarioHash||await hash(receipt.result)!==receipt.resultHash) {
       throw Error('Saved scenario receipt failed its hash check.');

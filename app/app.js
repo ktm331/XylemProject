@@ -291,7 +291,10 @@
     for (let k = 0; k < K; k++) {
       const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
       if (generation !== scenarioGeneration) { btn.setAttribute("aria-disabled", "false"); return; }
-      const c = fixedCosts.map((v) => v * Math.exp(0.35 * gauss()));          // 0.5x to 2x range is about two standard deviations
+      const c = fixedCosts.map((v, i) => {
+        const sampled = Math.exp(0.35 * gauss());
+        return prices[i].method === "published-budget" ? v : v * sampled;
+      });          // 0.5x to 2x range is about two standard deviations
       XylemOpt.optimize(c, ben, conns, budget, reserve).forEach((i) => hits[i]++);
       out.textContent = `Running… ${k + 1} of ${K}`; await new Promise((r) => setTimeout(r, 0));
     }
@@ -376,6 +379,8 @@
     if (!pinnedPlan) return;
 
     $("#compare-budgets").textContent = `Saved plan ${fmtM(pinnedPlan.budget)} · Current plan ${fmtM(st.b * 1e6)}`;
+    const priceBasis = `${XylemPricing.modes[st.mode]} ${st.m.toFixed(2)}×`;
+    if (priceBasis !== pinnedPlan.priceBasis) $("#compare-budgets").textContent += ` · ${pinnedPlan.priceBasis} / ${priceBasis}`;
     const costDelta = plan.spent - pinnedPlan.spent;
     const differences = [
       ["People served", signed.format(plan.people - pinnedPlan.people)],
@@ -389,7 +394,7 @@
   compareButton.addEventListener("click", () => {
     if (timer !== null) commitUpdate();
     pinnedPlan = pinnedPlan ? null : {
-      budget: st.b * 1e6, spent: plan.spent, people: plan.people, systems: plan.chosen.length,
+      budget: st.b * 1e6, priceBasis: `${XylemPricing.modes[st.mode]} ${st.m.toFixed(2)}×`, spent: plan.spent, people: plan.people, systems: plan.chosen.length,
     };
     comparePlans();
   });

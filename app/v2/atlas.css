@@ -10,3 +10,12 @@
 #runForm .wide{display:grid;gap:.35rem;margin-block:.5rem}
 #runForm textarea{width:100%;min-height:7rem}
 @media(max-width:540px){#workspaceSelect{max-width:8rem}.topbar .snapshot{max-width:9rem}#runForm .inline{display:inline-flex}}
+
+.report code,.report dd,.source{overflow-wrap:anywhere}
+.report,.report .kv,.report dd{min-width:0}
+@media(max-width:850px){.scenario-columns>section{grid-row:1}}
+@media(max-width:640px){.topbar .region{min-width:0}.topbar .region #regionName{display:inline}.topbar #workspaceSelect{max-width:8.5rem}.topbar .search{min-width:0}}
+
+.report{width:100%}
+#view,.stack,.panel,.datawrap{min-width:0}
+.toolbar > label,.toolbar select{min-width:0;max-width:100%}

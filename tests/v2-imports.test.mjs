@@ -55,3 +55,21 @@ test('GeoJSON rejects open rings, occupied IDs and unknown matches',()=>{
   assert.equal(result.rows[0].properties.id,'CA01');
   assert.deepEqual(result.rejected.map(r=>r.issue),['Invalid WGS84 polygon coordinates','Duplicate/existing service area','Unmatched system ID']);
 });
+
+test('a refresh preserves earlier imported records and refuses incomplete publication',async()=>{
+  const {stageRegistryRefresh,applyRegistryRefresh}=await import('../app/v2/imports.mjs');
+  const workspace=await validateAndMigrate(emptyStore('one',{records:[]}), 'one', []);
+  const mapping={id:'ID',name:'Name',population:'Pop'};
+  const initial=stageTable(parseCSV('ID,Name,Pop\nAB1,One,1\nAB2,Two,2'),mapping,'registry',workspace,new Set());
+  const prior=await importReceipt(input,'registry',source,mapping,initial);
+  applyImport(workspace,initial,prior,'QA');
+  const existing=new Set(['AB1','AB2']);
+  const partial=stageRegistryRefresh(parseCSV('ID,Name,Pop\nAB1,One,3'),mapping,workspace,existing,prior);
+  assert.deepEqual(partial.diff.removed,['AB2']);
+  assert.throws(()=>applyRegistryRefresh(workspace,partial,{},prior,'QA'),/last good/);
+  const refresh=stageRegistryRefresh(parseCSV('ID,Name,Pop\nAB1,One,3\nAB2,Two,2\nAB3,Three,'),mapping,workspace,existing,prior);
+  const receipt=await importReceipt({...input,sha256:'b'.repeat(64)},'registry',source,mapping,refresh);
+  applyRegistryRefresh(workspace,refresh,receipt,prior,'QA');
+  assert.equal(workspace.registry.find(r=>r.id==='AB1').pop,3);
+  assert.equal(workspace.imports[0].acceptedRows.find(r=>r.id==='AB1').pop,1);
+});

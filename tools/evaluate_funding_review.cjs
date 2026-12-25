@@ -2,11 +2,13 @@
 
 const model = require("../app/funding-review-model.js");
 const records = require("../app/funding-review-records.json").records;
-const systems = require("../app/data/systems.json");
-const fallback = require("../app/data/forecast.json").metrics.fallback_at_risk_probability;
-const { id: snapshot } = require("../app/data/snapshot.json");
-
-const candidates = model.prepare(systems, fallback);
+const {manifest,readHistorical}=require("../audit/pricing-baseline/read.cjs");
+const current=process.argv.includes("--current");
+const systems=current?require("../app/data/systems.json"):readHistorical("systems.json");
+const fallback=readHistorical("forecast.json").metrics.fallback_at_risk_probability;
+const snapshot=current?require("../app/data/snapshot.json").id:manifest.id;
+const mode=current?"effective":"historical";
+const candidates=model.prepare(systems,fallback,{mode});
 const tracked = records.filter(({ stage }) => stage === "construction").map(({ systemId }) => systemId);
 const budgets = [100e6, 250e6, 500e6, 1e9, 2e9];
 const smallSystemPriority = .3;
@@ -20,4 +22,4 @@ const summaries = budgets.map((budget) => {
     left: result.removed.map(({ id }) => id),
   };
 });
-console.log(JSON.stringify({ snapshot, smallSystemPriority, tracked, summaries }, null, 2));
+console.log(JSON.stringify({ snapshot, mode, smallSystemPriority, tracked, summaries }, null, 2));

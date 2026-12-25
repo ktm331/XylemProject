@@ -1,20 +1,23 @@
 {
   "schema": 1,
-  "legacy_build": "5b2c1b81d601f303f3330b4035a90ff3fcbae4b263b1a7c5fc13e270d9ddf9e0",
+  "legacy_build": "9d11d5220a02d5c8cf0c443c7f26aca6c6a7bc219fd5c8e8fc3f40572951edb6",
   "snapshot_id": "a5c732f77491f35f70bd510bbc30058e6a7232c0eb6bd694ba9ce30f3c50809d",
   "sha256": {
-    "atlas.css": "0fb48792105182a429d9cdb8789dd3962d2af924682d2e2c88c19fbf7574064c",
-    "domain.mjs": "54b9f97f561f7135256a52100b30e51cf73307240affec4252ced911101dba65",
-    "imports.mjs": "096c85af12ecde8741d02f4e87a5199bb0bbcf1029e8f93eb920ac59c89341f2",
+    "atlas.css": "e8fde45736640e720a36dae7f696af7a3b53360e1c96ab722d176de04d13d2ab",
+    "connections.mjs": "85c8a34dbd904ef1aa7aca4072c470dd0922fcdc28a15774912440f7040f6fc0",
+    "daggett-terrace.json": "5b951bce0dd5f5f6b4e7e687e82d8b9a3db41dfc0fe0071fd17c7a207ad37c0a",
+    "domain.mjs": "f34eeed54a45695066a21c524e91a3045153ae1bea58eb2bd74e5453b3fd7176",
+    "imports.mjs": "c10caea8c8d8b3a5cd90da1c383a87d84f08d1f4b429cf0818c8c1f06c1d3d82",
     "index.html": "adb899c74e428b6328f566113e53c7cb7980c4deb510c5c25bdb5b0b6c8fcc49",
     "portfolio.mjs": "4d58967a78b2291d85d775c875d2d146574b649e3adecc8ca219813ebcbb8078",
-    "storage.mjs": "436c04371b54fec870464bd4ab407e741384d7b1b90e82c0e38e01eec0dc2dca",
+    "scope-pricing.mjs": "d09b6f4c82d3ba25a5e15d8fdb9e6c354540f25802910823b4fc6362eaa7e2ce",
+    "storage.mjs": "9651f054498cbf0448f7f84315231bddae849ef08e762fc71fc049d7a5a6492b",
     "vendor/highs/LICENSE": "9f8d8dcf27789ac59c0d7c732d6682f148804a5e99d83e9f207d6c1882b98bfa",
     "vendor/highs/README.md": "e54cdfa0ee4434ff8e259628dba6bb5d00e989d17fe62339ea0149ab8a9383d1",
     "vendor/highs/highs.mjs": "2ff9053ac85e9474a4ad9b373c5ed85b71e3c49c549b61d4551301debb6bbaf5",
     "vendor/highs/highs.wasm": "6d9b2ac11cf8e748df49ad1a55866dcc41ebf0669a907b4c7193fbeaa9cfe708",
     "worker.mjs": "eb3059136ea548fdf2ccac615f6013cd1ffc19843f7b4f8f77bd9140ebec63ca",
-    "workspace.mjs": "56434e25fe6bbf2d0c2d40896b45ce1d834386303ab2fe9900cade60f737e160"
+    "workspace.mjs": "3e6ac9b46e6a3817319a07b67357e002530120647fde02c04e4c914d924e6004"
   },
-  "id": "d94956759f05986073f158be656e71c009d3a0d2d087d5ebeb67cc8c3ccab29c"
+  "id": "b5686b182f777d54e3f38f1af89ef00727abffab1f3a966ac5ccafc400c8b819"
 }

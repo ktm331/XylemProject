@@ -1,0 +1,285 @@
+{
+  "schema": "equiflow-acceptance-v1",
+  "snapshot": "a5c732f77491f35f70bd510bbc30058e6a7232c0eb6bd694ba9ce30f3c50809d",
+  "sources": [
+    {
+      "url": "https://www.daggettcsd.org/files/04b76c3b8/Daggett+Final+CSD+Consolidation+Feasibility.pdf",
+      "reference": "June 2024 feasibility study, \u00a71.1 and Table 4-1",
+      "sha256": "184aa6ca220c4676642394f146280eb08198d0356c0b2032f02ac453a85fd23f"
+    },
+    {
+      "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/docs/2026/daggett-community-accountability-engagement-plan.pdf",
+      "reference": "March 2026 engagement plan",
+      "sha256": "1a4071eaa679f3218e0545eb7440cc778b01ee972f65b77646298c340c5e8b7d"
+    },
+    {
+      "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf",
+      "reference": "June 2, 2026 Executive Director\u2019s report",
+      "sha256": "28a7ede249f1676b4b91b1a7d14e2a2498ac2635e45d13953f08db3f4ce52cc5"
+    },
+    {
+      "url": "https://waterboards.ca.gov/drinking_water/services/funding/documents/srf/2026/dwsrf-iup-comprehensive-and-fundable-list.xlsx",
+      "reference": "Grant-PF FL & CL, headers row 11; Daggett row 50 and Terrace row 49",
+      "sha256": "e2aa320c7a0252040a63cd7cf73a89364015aa909da7d9fa6a43d6d8ab05265b"
+    }
+  ],
+  "projects": [
+    {
+      "id": "case-daggett-capital",
+      "name": "Daggett capital consolidation",
+      "systems": [
+        "CA3600086"
+      ],
+      "kind": "connection",
+      "note": "2024 study alternative 1 is the illustrative capital baseline. The December 2026 fundable-list amount refers to a later listed project scope and does not replace the study figure or establish committed financing.",
+      "evidence": [
+        {
+          "url": "https://www.daggettcsd.org/final-consolidation-feasibility-study",
+          "date": null,
+          "label": "June 2024 feasibility study, \u00a71.1 and Table 4-1",
+          "note": "Registry and study agree on 795 people and 196 total connections; the study distinguishes 184 residential and 12 commercial.",
+          "state": "historical review"
+        },
+        {
+          "url": "https://waterboards.ca.gov/drinking_water/services/funding/documents/srf/2026/dwsrf-iup-comprehensive-and-fundable-list.xlsx",
+          "date": "2026-12-23",
+          "label": "Grant-PF FL & CL, row 50, EDWG-3610043-001C",
+          "note": "Golden State Water Company is the applicant. Listed PWSIDs are CA3610043 and CA3600086. One PWSID appears twice in the source row. The estimate is $16M in the Grant/PF project-cost column.",
+          "state": "historical review"
+        },
+        {
+          "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/docs/2026/daggett-community-accountability-engagement-plan.pdf",
+          "date": null,
+          "label": "March 2026 Community Accountability and Engagement Plan",
+          "note": "",
+          "state": "historical review"
+        }
+      ],
+      "cost": {
+        "low": null,
+        "base": 11038500,
+        "high": null,
+        "year": 2024,
+        "currency": "USD",
+        "source": "https://www.daggettcsd.org/final-consolidation-feasibility-study",
+        "method": "engineering",
+        "scope": "Physical consolidation through USMC Nebo Base, Alternative 1",
+        "sourceDate": null,
+        "reviewStatus": "reviewed",
+        "assumptions": "2024 is the study-era price basis used for this demonstration; no escalation. Bounds and comparable full-scope recurring O&M are unknown.",
+        "exclusions": "Recurring O&M and later funding-list scope"
+      },
+      "alternatives": [
+        {
+          "id": "daggett-alt-1",
+          "name": "Physical consolidation through USMC Nebo Base",
+          "capex": 11038500,
+          "opex": null,
+          "renewal": null,
+          "renewalYear": null,
+          "salvage": null,
+          "life": null,
+          "year": 2024,
+          "source": "https://www.daggettcsd.org/final-consolidation-feasibility-study"
+        },
+        {
+          "id": "daggett-alt-2",
+          "name": "Physical consolidation bypassing USMC Nebo Base",
+          "capex": 13989000,
+          "opex": null,
+          "renewal": null,
+          "renewalYear": null,
+          "salvage": null,
+          "life": null,
+          "year": 2024,
+          "source": "https://www.daggettcsd.org/final-consolidation-feasibility-study"
+        },
+        {
+          "id": "daggett-alt-3",
+          "name": "Managerial consolidation",
+          "capex": 10086000,
+          "opex": null,
+          "renewal": null,
+          "renewalYear": null,
+          "salvage": null,
+          "life": null,
+          "year": 2024,
+          "source": "https://www.daggettcsd.org/final-consolidation-feasibility-study"
+        },
+        {
+          "id": "daggett-alt-4",
+          "name": "Independent infrastructure upgrade",
+          "capex": 9443000,
+          "opex": null,
+          "renewal": null,
+          "renewalYear": null,
+          "salvage": null,
+          "life": null,
+          "year": 2024,
+          "source": "https://www.daggettcsd.org/final-consolidation-feasibility-study"
+        },
+        {
+          "id": "daggett-alt-5",
+          "name": "Physical consolidation with LUY",
+          "capex": 12391500,
+          "opex": null,
+          "renewal": null,
+          "renewalYear": null,
+          "salvage": null,
+          "life": null,
+          "year": 2024,
+          "source": "https://www.daggettcsd.org/final-consolidation-feasibility-study"
+        }
+      ],
+      "readiness": [
+        {
+          "label": "Receiver consent",
+          "state": "unknown",
+          "note": "Independent review of this gate is required; see the feasibility study and engagement plan."
+        },
+        {
+          "label": "Capacity",
+          "state": "unknown",
+          "note": "Independent review of this gate is required; see the feasibility study and engagement plan."
+        },
+        {
+          "label": "Water rights",
+          "state": "unknown",
+          "note": "Independent review of this gate is required; see the feasibility study and engagement plan."
+        },
+        {
+          "label": "Water quality compatibility",
+          "state": "unknown",
+          "note": "Independent review of this gate is required; see the feasibility study and engagement plan."
+        },
+        {
+          "label": "Permitting",
+          "state": "unknown",
+          "note": "Independent review of this gate is required; see the feasibility study and engagement plan."
+        },
+        {
+          "label": "Affordability",
+          "state": "unknown",
+          "note": "Independent review of this gate is required; see the feasibility study and engagement plan."
+        },
+        {
+          "label": "Land access",
+          "state": "unknown",
+          "note": "Independent review of this gate is required; see the feasibility study and engagement plan."
+        }
+      ],
+      "stage": "feasibility",
+      "stageBasis": "Publisher documents reviewed for the demonstration",
+      "reviewedOn": null,
+      "excluded": false
+    },
+    {
+      "id": "case-daggett-ops",
+      "name": "Daggett administrator operations assistance",
+      "systems": [
+        "CA3600086"
+      ],
+      "kind": "operations",
+      "note": "Partial assistance for daily operations and maintenance while an administrator is assigned. Total cost of the supported operations is unknown.",
+      "evidence": [
+        {
+          "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf",
+          "date": "2026-06-02",
+          "label": "Executive Director\u2019s report, O&M Summary, D2517009",
+          "note": "The report lists an April 2026 executed agreement for $337,880. The exact execution day and price basis are unknown.",
+          "state": "historical review"
+        }
+      ],
+      "cost": null,
+      "alternatives": [],
+      "readiness": [],
+      "stage": "agreement",
+      "stageBasis": "Publisher documents reviewed for the demonstration",
+      "reviewedOn": null,
+      "excluded": false
+    },
+    {
+      "id": "case-terrace-capital",
+      "name": "Terrace and City of Colton consolidation",
+      "systems": [
+        "CA3610048"
+      ],
+      "kind": "connection",
+      "note": "Terrace Water Company is the beneficiary in the planning inventory. The state fundable list names the City of Colton as applicant. An engineering estimate and a comparable price basis were not established.",
+      "evidence": [
+        {
+          "url": "https://waterboards.ca.gov/drinking_water/services/funding/documents/srf/2026/dwsrf-iup-comprehensive-and-fundable-list.xlsx",
+          "date": "2026-12-23",
+          "label": "Grant-PF FL & CL, row 49, EDWG-3610014-001C",
+          "note": "Estimated Grant/PF Project Costs: $34,466,327. Listed PWSIDs: CA3610014 and CA3610048. The project column shows 598 connections; the registry has 608. Placement is not an executed award.",
+          "state": "historical review"
+        }
+      ],
+      "cost": null,
+      "alternatives": [],
+      "readiness": [],
+      "stage": "identified",
+      "stageBasis": "Publisher documents reviewed for the demonstration",
+      "reviewedOn": null,
+      "excluded": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "D2517009",
+      "type": "unknown",
+      "typeBasis": "The public report identifies operations assistance; the exact financing instrument is unverified.",
+      "scope": "Temporary operations and maintenance",
+      "revisions": [
+        {
+          "seq": 1,
+          "total": 337880,
+          "year": null,
+          "currency": "USD",
+          "status": "executed/committed",
+          "reviewed": true,
+          "reviewer": "Public report evidence check",
+          "date": "2026-06-02",
+          "dateBasis": "Publication date; execution was reported in April 2026",
+          "source": "https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf",
+          "allocations": [
+            {
+              "projectId": "case-daggett-ops",
+              "amount": 337880
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "EDWG-3610043-001C",
+      "projectId": "case-daggett-capital",
+      "applicant": "Golden State Water Company",
+      "applicantSystemId": "CA3610043",
+      "beneficiaries": [
+        "CA3600086"
+      ],
+      "amount": 16000000,
+      "source": "https://waterboards.ca.gov/drinking_water/services/funding/documents/srf/2026/dwsrf-iup-comprehensive-and-fundable-list.xlsx",
+      "sourceDate": "2026-12-23",
+      "status": "fundable-list estimate",
+      "priceYear": null
+    },
+    {
+      "id": "EDWG-3610014-001C",
+      "projectId": "case-terrace-capital",
+      "applicant": "City of Colton",
+      "applicantSystemId": "CA3610014",
+      "beneficiaries": [
+        "CA3610048"
+      ],
+      "amount": 34466327,
+      "source": "https://waterboards.ca.gov/drinking_water/services/funding/documents/srf/2026/dwsrf-iup-comprehensive-and-fundable-list.xlsx",
+      "sourceDate": "2026-12-23",
+      "status": "fundable-list estimate",
+      "priceYear": null
+    }
+  ]
+}

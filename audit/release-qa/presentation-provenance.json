@@ -3,7 +3,7 @@
   "path": "app/app.js",
   "archived_path": "audit/release-baseline/app.js",
   "archived_sha256": "f8fd829fc3bb4d057ccb39ca0d4c8a167133e6e60a2b4d7f43717ff52753c4ca",
-  "current_sha256": "289b51b876dd586f9b59a896dc956db37057f1fabde9ccc07e0c0373dd2e658b",
+  "current_sha256": "c5579b439274afe2c9fbdc457d4bf1d5cc6850960f936151933dd999deae7fc8",
   "previous_current_sha256": "0ba9005d427269bacaeeed281f03f4538cc40edcc2131ba2f26a0e76870a0b34",
   "integration_parent_sha256": "75dfb2cc0ceb9eac1c892c2e6fe9ec60a1b2f68d69ea744d1057f2e685e852ad"
 }

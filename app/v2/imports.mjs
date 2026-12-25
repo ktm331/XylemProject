@@ -79,7 +79,7 @@ export function stageTable(table,mapping,kind,store,systemIds) {
   for(const [index,raw] of table.rows.entries()){
     const read=key=>String(raw[indices[key]]??'').trim();
     const id=read(kind==='registry'?'id':'agreementId').toUpperCase();
-    let issue=raw.length!==table.headers.length?'Column count differs from header':
+    let issue=raw.includes('#UNRESOLVED_CELL')?'Unevaluated formula or workbook cell error':raw.length!==table.headers.length?'Column count differs from header':
       !ID.test(id)?'Missing or invalid stable ID':existing.has(id)||all.get(id)>1?'Duplicate/existing stable ID':null;
     if(kind==='registry'){
       const name=read('name'),pop=integer(read('population')),conn=integer(read('connections'));
@@ -107,7 +107,7 @@ export async function importReceipt(file, kind, metadata, mapping, staged) {
   return {
     id:await hash([kind,file.sha256,mapping,metadata.url]),kind,mapping,
     source:{...metadata,filename:file.name,sha256:file.sha256,schema:'mapped-'+kind+'-v1'},
-    committedAt:new Date().toISOString(),accepted:staged.rows.length,rejected:staged.rejected,
+    committedAt:new Date().toISOString(),accepted:staged.rows.length,rejected:staged.rejected,acceptedRows:staged.rows,
     health:staged.rejected.length?'published with rejected rows':'published',
   };
 }
@@ -125,4 +125,26 @@ export function applyImport(workspace, staged, receipt, actor) {
   })));
   else throw Error('Unknown import kind.');
   workspace.imports.push(receipt);
+}
+
+export function stageRegistryRefresh(table,mapping,store,systemIds,previous) {
+  const active=store.registry.filter(row=>row.sourceId===previous.id);
+  if(!active.length)throw Error('This version is no longer the active registry source.');
+  const ownIds=new Set(active.map(r=>r.id));
+  const staged=stageTable(table,mapping,'registry',store,new Set([...systemIds].filter(id=>!ownIds.has(id))));
+  const first=new Map(active.map(r=>[r.id,r]));
+  const next=new Map(staged.rows.map(r=>[r.id,r]));
+  const removed=active.filter(r=>!next.has(r.id)).map(r=>r.id);
+  const changed=staged.rows.filter(row=>first.has(row.id)&&
+    ['name','pop','conn','county','region'].some(key=>row[key]!==first.get(row.id)[key])).map(r=>r.id);
+  const added=staged.rows.filter(row=>!first.has(row.id)).map(r=>r.id);
+  return {...staged,diff:{removed,changed,added}};
+}
+
+export function applyRegistryRefresh(workspace,staged,receipt,previous,actor) {
+  if(staged.diff.removed.length||staged.rejected.length)throw Error('Refresh has missing or rejected rows. The last good version remains active.');
+  const old=workspace.registry.filter(row=>row.sourceId===previous.id);
+  if(!old.length)throw Error('The source version changed before commit.');
+  workspace.registry=workspace.registry.filter(row=>row.sourceId!==previous.id);
+  applyImport(workspace,staged,{...receipt,previousVersion:previous.id,diff:staged.diff},actor);
 }
