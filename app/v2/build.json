@@ -17,7 +17,7 @@
     "vendor/highs/highs.mjs": "2ff9053ac85e9474a4ad9b373c5ed85b71e3c49c549b61d4551301debb6bbaf5",
     "vendor/highs/highs.wasm": "6d9b2ac11cf8e748df49ad1a55866dcc41ebf0669a907b4c7193fbeaa9cfe708",
     "worker.mjs": "eb3059136ea548fdf2ccac615f6013cd1ffc19843f7b4f8f77bd9140ebec63ca",
-    "workspace.mjs": "3e6ac9b46e6a3817319a07b67357e002530120647fde02c04e4c914d924e6004"
+    "workspace.mjs": "8b2f664af3f9a36fb8fd720d761feb514dfa111276e9ffb43c97c959dd2faf49"
   },
-  "id": "b5686b182f777d54e3f38f1af89ef00727abffab1f3a966ac5ccafc400c8b819"
+  "id": "7e5926a6824a5954634a049be4ba8be6acad2fbcdfb4ee6b079d37fef9fb0e4e"
 }
