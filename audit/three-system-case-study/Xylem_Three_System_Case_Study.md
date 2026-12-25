@@ -2,6 +2,8 @@
 
 **California drinking-water funding case study | Xylem Global Student Innovation Challenge 2026**
 
+> **Figures use the prices from before November 18, 2026.** The current app uses [revised cost estimates](../../PRICING_REVIEW.md), under which East Orosi is no longer selected. The app's built-in example is now London Community Services District. This study is kept as a dated record.
+
 A water system can still need safe drinking water even when construction funding is already in place. This case tests what happens when a planner checks project status before using a modeled shortlist to consider new awards. It follows **East Orosi, Daggett, and San Ardo** across three runs of the same $500M funding scenario.
 
 ## How the shortlist changed

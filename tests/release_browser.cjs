@@ -105,22 +105,22 @@ async function exportAndCheck(page,label,immediate) {
       assert.match(await page.locator('#search-status').innerText(),/No matching/);
       await search.fill('water');await find.click();
       assert.equal(await page.locator('#search-matches button').count(),8);
-      await search.fill('east orosi');await search.press('Enter');
-      assert.match(await page.locator('#detailTitle').innerText(),/East Orosi/i);
+      await search.fill('london community');await search.press('Enter');
+      assert.match(await page.locator('#detailTitle').innerText(),/London/i);
       releaseStyle();
       await page.locator('#map').waitFor({state:'visible'});
       await page.getByRole('link',{name:'Check for existing funding'}).click();
       await page.locator('#requested-title').waitFor();
-      assert.match(await page.locator('#requested-title').innerText(),/East Orosi/i);
-      await page.getByRole('button',{name:'See the plan without East Orosi'}).click();
+      assert.match(await page.locator('#requested-title').innerText(),/London/i);
+      await page.getByRole('button',{name:'See the plan without London district'}).click();
       assert.match(await page.locator('#result-status').innerText(),/left out 1 water system/);
       await page.locator('#show-removed').click();
-      assert.match(await page.locator('#removed').innerText(),/East Orosi/i);
-      await page.getByRole('button',{name:'Put East Orosi back'}).click();
+      assert.match(await page.locator('#removed').innerText(),/London/i);
+      await page.getByRole('button',{name:'Put London district back'}).click();
       assert.equal(await page.locator('#changes').isVisible(),false);
       await page.locator('#planner-link').click();
       await page.waitForFunction(()=>window.__xylem?.st.b===250);
-      return {budget:250,system:'East Orosi'};
+      return {budget:250,system:'London district'};
     } finally {
       releaseStyle();
       await page.unroute(styleUrl);
@@ -138,20 +138,20 @@ async function exportAndCheck(page,label,immediate) {
     await page.waitForFunction(() => document.querySelector('#compare-budgets').textContent.includes('Current plan $500M'));
 
     await guide.getByRole('button', {name:'Next', exact:true}).click();
-    await guide.getByRole('button', {name:'Find East Orosi'}).click();
+    await guide.getByRole('button', {name:'Find London district'}).click();
     await page.getByRole('link', {name:'Check for existing funding'}).click();
     await guide.getByRole('button', {name:'Open the funding record'}).click();
     assert.match(await guide.locator('.walkthrough-progress').innerText(), /Step 4 of 5/);
     assert.equal(await page.locator('#example-source').getAttribute('open'), '');
-    assert.equal(await page.locator('#example-sources a').count(), 2);
+    assert.equal(await page.locator('#example-sources a').count(), 1);
     assert.equal(await page.locator('#changes').isVisible(), false);
 
     await guide.getByRole('button', {name:'Next', exact:true}).click();
-    await guide.getByRole('button', {name:'See the plan without East Orosi'}).click();
+    await guide.getByRole('button', {name:'See the plan without London district'}).click();
     assert.match(await guide.locator('.walkthrough-progress').innerText(), /Step 5 of 5/);
-    assert.match(await guide.locator('.walkthrough-feedback').innerText(), /4 join and 3 leave/);
-    assert.equal(await page.locator('#before-count').innerText(), '112');
-    assert.equal(await page.locator('#after-count').innerText(), '113');
+    assert.match(await guide.locator('.walkthrough-feedback').innerText(), /4 join and 1 leave/);
+    assert.equal(await page.locator('#before-count').innerText(), '90');
+    assert.equal(await page.locator('#after-count').innerText(), '93');
     await guide.getByRole('button', {name:'Finish', exact:true}).click();
     assert.equal(await guide.isVisible(), false);
     assert.equal(new globalThis.URL(page.url()).searchParams.has('walkthrough'), false);

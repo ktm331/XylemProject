@@ -7,13 +7,17 @@ const path = require("node:path");
 
 const app = path.resolve(__dirname, "../../app");
 const { optimize, SMALL_MAX_CONN } = require(path.join(app, "optimizer.js"));
+// This study was computed at the pre-November-18 prices, preserved here.
+const baseline = path.resolve(__dirname, "../pricing-baseline/data");
 const manifest = require(path.join(app, "data/snapshot.json"));
+const baselineSystemsSha = "e919b4c1be007506111bb93e5a282c84517ffbfef1dad9d940f430b483514562";
 const demo = require("../demo/evidence.json");
 
 function readSnapshotFile(name) {
-  const bytes = readFileSync(path.join(app, "data", name));
+  const old = name === "systems.json";
+  const bytes = readFileSync(path.join(old ? baseline : path.join(app, "data"), name));
   const sha256 = createHash("sha256").update(bytes).digest("hex");
-  assert.equal(sha256, manifest.sha256[name], "Snapshot hash mismatch for " + name);
+  assert.equal(sha256, old ? baselineSystemsSha : manifest.sha256[name], "Snapshot hash mismatch for " + name);
   return JSON.parse(bytes);
 }
 

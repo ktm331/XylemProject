@@ -768,7 +768,7 @@
     else { map.flyTo(dots[i].getLatLng(), 11); dots[i].openPopup(); }
   }
   const exampleButton = $("#find-example");
-  const exampleSystem = idx.get("CA5401003");
+  const exampleSystem = idx.get("CA5410017");
   exampleButton.hidden = exampleSystem === undefined;
   exampleButton.addEventListener("click", () => lookup(exampleSystem, exampleButton));
 

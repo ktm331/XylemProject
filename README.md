@@ -18,7 +18,7 @@ Open **Review project funding evidence** in the allocation planner to compare a 
 
 ## Three-system funding case study
 
-A public-record case study follows East Orosi, Daggett and San Ardo through a $500M allocation scenario and a reproducible check of existing construction funding. See [the case study](audit/three-system-case-study/Xylem_Three_System_Case_Study.md).
+A public-record case study follows East Orosi, Daggett and San Ardo through a $500M allocation scenario and a reproducible check of existing construction funding. It was computed before the November 18 price change. See [the case study](audit/three-system-case-study/Xylem_Three_System_Case_Study.md).
 
 See [pricing review](PRICING_REVIEW.md) for the checked Claude data, revised size curve, source limitations and allocation effects.
 

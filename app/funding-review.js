@@ -8,7 +8,7 @@
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const storageKey = "xylem-funding-review-records";
   const tracking = new Set();
-  const exampleId = "CA5401003";
+  const exampleId = "CA5410017";
   const fundingLabels = {
     construction: "Construction funded",
     interim: "Short-term help funded",
@@ -276,14 +276,14 @@
     const systemCount = tracked === 1 ? "1 water system" : `${format.format(tracked)} water systems`;
     $("result-status").textContent = tracked
       ? `EquiFlow used the same ${budgetLabel} budget and left out ${systemCount} before picking again.`
-      : "Try leaving East Orosi out to see how the same budget could be used.";
+      : "Try leaving the London district out to see how the same budget could be used.";
     $("changes").hidden = tracked === 0;
     $("added-count").textContent = format.format(result.added.length);
     $("removed-count").textContent = format.format(result.removed.length);
     const exampleIncluded = result.excluded.has(exampleId);
     $("example-card").classList.toggle("is-set-aside", exampleIncluded);
     $("example-state").textContent = exampleIncluded ? "Left out of this example" : "Construction funded";
-    $("east").textContent = exampleIncluded ? "Put East Orosi back" : "See the plan without East Orosi";
+    $("east").textContent = exampleIncluded ? "Put London district back" : "See the plan without London district";
     if (!tracked) showChangeList("added");
     list("added", result.added);
     list("removed", result.removed, "removed");

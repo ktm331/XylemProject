@@ -11,6 +11,8 @@ const systems = model.prepare(rows, fallback);
 const systemIds = new Set(rows.map((system) => system.id));
 const construction = sources.filter((record) => record.stage === "construction").map((record) => record.systemId);
 const budget = 500_000_000;
+// The published case study was computed at the pre-November-18 prices.
+const historical = model.prepare(require("../audit/pricing-baseline/data/systems.json"), fallback);
 const ids = (selected) => selected.map((system) => system.id);
 
 test("public records match distinct frozen system IDs and include safe source links", () => {
@@ -27,18 +29,28 @@ test("public records match distinct frozen system IDs and include safe source li
 
 test("review reproduces the original 0% and 30% app plans by system ID", () => {
   for (const [reserve, name] of [[0, "budget-decision"], [.3, "small-system-tradeoff"]]) {
-    const plan = model.compare(systems, sources, [], budget, reserve);
+    const plan = model.compare(historical, sources, [], budget, reserve);
     assert.deepEqual(ids(plan.original), cases.find((scenario) => scenario.name === name).selectedIds);
     assert.deepEqual(ids(plan.screened), ids(plan.original));
   }
 });
 
 test("East Orosi screening changes the same seven selections as the case study", () => {
-  const plan = model.compare(systems, sources, ["CA5401003", "CA3600086", "CA2700728"], budget, .3);
+  const plan = model.compare(historical, sources, ["CA5401003", "CA3600086", "CA2700728"], budget, .3);
   assert.deepEqual([...plan.excluded], ["CA5401003"]);
   assert.equal(model.summarize(plan.screened, sources).population, 393369);
   assert.deepEqual(ids(plan.added), ["CA1010042", "CA2700728", "CA4300779", "CA4400660"]);
   assert.deepEqual(ids(plan.removed), ["CA4510004", "CA5401003", "CA5700623"]);
+});
+
+test("the London district example is selected at current prices and changes the plan", () => {
+  for (const [reserve, before, after] of [[0, 76, 79], [.3, 90, 93]]) {
+    const plan = model.compare(systems, sources, ["CA5410017"], budget, reserve);
+    assert(ids(plan.original).includes("CA5410017"));
+    assert.deepEqual(ids(plan.removed), ["CA5410017"]);
+    assert.equal(plan.added.length, 4);
+    assert.deepEqual([plan.original.length, plan.screened.length], [before, after]);
+  }
 });
 
 test("both screened methods use the tracked exclusion, same candidates and same budget", () => {
@@ -55,9 +67,11 @@ test("both screened methods use the tracked exclusion, same candidates and same 
     }
   }
   const { original, screened, baseline } = model.compare(systems, sources, construction, budget, .3);
-  assert.deepEqual([original.length, screened.length, baseline.length], [112, 112, 114]);
-  assert.equal(model.summarize(original, sources).construction, 4);
-  assert.equal(model.summarize(screened, sources).unknown, 109);
+  assert.deepEqual([original.length, screened.length, baseline.length], [90, 93, 97]);
+  assert.equal(model.summarize(original, sources).construction, 1);
+  assert.equal(model.summarize(screened, sources).unknown, 90);
+  const published = model.compare(historical, sources, construction, budget, .3);
+  assert.deepEqual([published.original.length, published.screened.length, published.baseline.length], [112, 112, 114]);
 });
 
 test("local evidence validates dates and HTTPS sources, and CSV neutralizes formulas", () => {

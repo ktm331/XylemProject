@@ -22,23 +22,23 @@
     },
     {
       title: "Find a water system",
-      description: "A water system brings drinking water to people. Find East Orosi to see whether it’s in the plan.",
+      description: "A water system brings drinking water to people. Find the London district to see whether it’s in the plan.",
       area: ".map-section",
-      action: "Find East Orosi",
+      action: "Find London district",
       run: findExample,
     },
     {
       title: "Check what already has money",
-      description: "A funding record shows which work has money approved. Open East Orosi’s record to see what it covers.",
+      description: "A funding record shows which work has money approved. Open the London district’s record to see what it covers.",
       area: "#example-card",
       action: "Open the funding record",
       run: openFundingRecord,
     },
     {
       title: "Try the same budget again",
-      description: "Leave East Orosi out and see who EquiFlow picks with the same budget.",
+      description: "Leave the London district out and see who EquiFlow picks with the same budget.",
       area: "#example-card",
-      action: "See the plan without East Orosi",
+      action: "See the plan without London district",
       run: reviewExample,
     },
   ];
@@ -175,7 +175,7 @@
 
   function openFundingRecord() {
     $("#example-source").open = true;
-    showFeedback("The record is for the connection project. The links show how we know.", "#example-source");
+    showFeedback("The record is for a construction project. The link shows how we know.", "#example-source");
   }
 
   function reviewExample() {
