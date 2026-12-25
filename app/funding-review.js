@@ -8,7 +8,7 @@
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const storageKey = "xylem-funding-review-records";
   const tracking = new Set();
-  const exampleId = "CA5401003";
+  const exampleId = "CA5410017";
   const fundingLabels = {
     construction: "Construction funded",
     interim: "Short-term help funded",
@@ -18,6 +18,7 @@
   const params = new URLSearchParams(location.search);
   const requestedId = params.get("system")?.toUpperCase();
   const plannerScenario = new URLSearchParams(params.get("scenario") ?? "");
+  const linkedPlan = plannerScenario.has("b") && !params.has("walkthrough");
   if (plannerScenario.has("b")) $("planner-link").hash = plannerScenario.toString();
 
   function element(tag, value, className) {
@@ -48,14 +49,17 @@
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
-  let build, manifest, dataset, rows, forecast;
+  let build, manifest, dataset, rows, forecast, summary, routes;
   try {
     [build, manifest] = await Promise.all([load("build.json"), load("data/snapshot.json")]);
     if (build.snapshot_id !== manifest.id || !build.sha256["funding-review-records.json"] || !manifest.sha256["systems.json"] || !manifest.sha256["forecast.json"]) throw new Error("Build mismatch");
-    [dataset, rows, forecast] = await Promise.all([
+    [dataset, rows, forecast, summary, routes] = await Promise.all([
       load("funding-review-records.json", build.sha256["funding-review-records.json"]),
       load("data/systems.json", manifest.sha256["systems.json"]),
       load("data/forecast.json", manifest.sha256["forecast.json"]),
+      load("data/summary.json", manifest.sha256["summary.json"]),
+      load("data/routes.json", manifest.sha256["routes.json"]),
+      XylemPricing.verifyPolicy(build, load),
     ]);
   } catch {
     $("load-status").textContent = "Could not load the funding records. Reload the page to try again.";
@@ -63,7 +67,21 @@
   }
 
   window.XylemLabels.apply(rows);
-  const systems = model.prepare(rows, forecast.metrics.fallback_at_risk_probability);
+  const maxBudget = Math.round(rows.reduce((total, s) => total + XylemPricing.resolve(s).cost, 0) / 5e6) * 5;
+  const scenario = XylemPricing.readScenario(linkedPlan ? plannerScenario : new URLSearchParams(), rows, summary.defaults, maxBudget, .3);
+  const systems = model.prepare(rows, forecast.metrics.fallback_at_risk_probability, scenario, routes.routes);
+  function selectInitial(id, value, label) {
+    const select = $(id);
+    if (![...select.options].some(option => option.value === String(value))) select.add(new Option(label, value));
+    select.value = value;
+  }
+  selectInitial("budget", scenario.b, "$" + format.format(scenario.b) + "M");
+  selectInitial("reserve", scenario.r, format.format(scenario.r * 100) + "%");
+  $("review-pricing").textContent = XylemPricing.modes[scenario.mode] + " · Equity weight " + scenario.l
+    + (scenario.v === "fixed" ? " · Fixed At-Risk weight " + scenario.a : " · " + scenario.h + "-year diagnostic horizon")
+    + " · Routes " + (scenario.c && scenario.mode === "effective" ? "on" : "off") + " · Cost sensitivity " + scenario.m + "×"
+    + (scenario.mode === "effective" && Object.keys(scenario.scopes).length ? " · " + Object.keys(scenario.scopes).length + " scope benchmarks" : "");
+
   const byId = new Map(systems.map((system) => [system.id, system]));
   const knownIds = new Set(byId.keys());
   const builtIn = new Map(dataset.records.map((record) => [record.systemId, record]));
@@ -275,15 +293,17 @@
     $("review-budget").textContent = `${budgetLabel} example budget · ${format.format(reserve * 100)}% for small systems`;
     const systemCount = tracked === 1 ? "1 water system" : `${format.format(tracked)} water systems`;
     $("result-status").textContent = tracked
-      ? `EquiFlow used the same ${budgetLabel} budget and left out ${systemCount} before picking again.`
-      : "Try leaving East Orosi out to see how the same budget could be used.";
+      ? (result.added.length || result.removed.length
+        ? `EquiFlow used the same ${budgetLabel} budget and set aside ${systemCount} before picking again.`
+        : "The shortlist is unchanged. The tracked systems were already outside the starting plan.")
+      : "Try setting aside London Community Services District and rerunning the same budget.";
     $("changes").hidden = tracked === 0;
     $("added-count").textContent = format.format(result.added.length);
     $("removed-count").textContent = format.format(result.removed.length);
     const exampleIncluded = result.excluded.has(exampleId);
     $("example-card").classList.toggle("is-set-aside", exampleIncluded);
     $("example-state").textContent = exampleIncluded ? "Left out of this example" : "Construction funded";
-    $("east").textContent = exampleIncluded ? "Put East Orosi back" : "See the plan without East Orosi";
+    $("east").textContent = exampleIncluded ? "Put London back" : "See the plan without London";
     if (!tracked) showChangeList("added");
     list("added", result.added);
     list("removed", result.removed, "removed");
@@ -360,7 +380,7 @@
     const after = ids(result.screened);
     const heuristic = ids(result.baseline);
     const columns = [
-      "snapshot", "ui_build", "budget_usd", "small_system_priority", "system_id", "system_name", "county",
+      "snapshot", "ui_build", "pricing_policy", "pricing_mode", "pricing_method", "price_year", "applied_multiplier", "pricing_source", "scenario", "budget_usd", "small_system_priority", "system_id", "system_name", "county",
       "reported_population", "modeled_cost_usd", "tracked_separately", "selected_before", "selected_after",
       "selected_by_screened_ranking", "funding_stage", "record_origin", "scope", "next_action", "source_dates", "source_urls",
     ];
@@ -370,7 +390,8 @@
         const record = recordFor(id);
         const stage = record?.stage ?? "unknown";
         return [
-          manifest.id, build.id, budget, reserve, id, system.name, system.county, system.pop, system.cost,
+          manifest.id, build.id, XylemPricing.version, scenario.mode, system.price.method, system.price.year,
+          system.price.multiplier, system.price.source, JSON.stringify({...scenario, b: budget / 1e6, r: reserve}), budget, reserve, id, system.name, system.county, system.pop, system.cost,
           result.excluded.has(id), before.has(id), after.has(id), heuristic.has(id),
           model.stageInfo[stage][0], builtIn.has(id) ? "public sample" : local.has(id) ? "local entry" : "",
           record?.scope, model.stageInfo[stage][1],

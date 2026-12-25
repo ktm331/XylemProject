@@ -1,8 +1,9 @@
 {
-  "reason": "Presentation-only release fixes. Frozen diagnostic results and every model/scoring input retain their original bytes. The original evaluated app source remains hash-checked; the active UI is additionally checked below. No diagnostic result was fitted or selected again. California v1 accessibility repairs supersede the f0fa600 presentation only; original diagnostic and release evidence are preserved. See audit/ACCESSIBILITY_REPAIRS.md. A guarded presentation-only name correction for CA5610029 is documented in audit/technical-release-2026-11-17/RELEASE_STATUS.md; frozen input and model bytes remain unchanged. EquiFlow adds scenario comparison, project evidence filters, and an instructions page. The review uses plain-language controls and shows which systems join or leave after setting aside a project.",
+  "reason": "Presentation-only release fixes. Frozen diagnostic results and every model/scoring input retain their original bytes. The original evaluated app source remains hash-checked; the active UI is additionally checked below. No diagnostic result was fitted or selected again. California v1 accessibility repairs supersede the f0fa600 presentation only; original diagnostic and release evidence are preserved. See audit/ACCESSIBILITY_REPAIRS.md. A guarded presentation-only name correction for CA5610029 is documented in audit/technical-release-2026-11-17/RELEASE_STATUS.md; frozen input and model bytes remain unchanged. EquiFlow adds scenario comparison, project evidence filters, and an instructions page. The review uses plain-language controls and shows which systems join or leave after setting aside a project. EquiFlow V2.1 supersedes the active planning presentation to share a sourced price-selection policy. The evaluated presentation archive and frozen diagnostic remain separately hash-checked.",
   "path": "app/app.js",
   "archived_path": "audit/release-baseline/app.js",
   "archived_sha256": "f8fd829fc3bb4d057ccb39ca0d4c8a167133e6e60a2b4d7f43717ff52753c4ca",
-  "current_sha256": "0ba9005d427269bacaeeed281f03f4538cc40edcc2131ba2f26a0e76870a0b34",
-  "previous_current_sha256": "e44045cbd878ece83cdf443a386ad5df85e88911aa4d3f2023601ef4ab7cdbf0"
+  "current_sha256": "289b51b876dd586f9b59a896dc956db37057f1fabde9ccc07e0c0373dd2e658b",
+  "previous_current_sha256": "0ba9005d427269bacaeeed281f03f4538cc40edcc2131ba2f26a0e76870a0b34",
+  "integration_parent_sha256": "75dfb2cc0ceb9eac1c892c2e6fe9ec60a1b2f68d69ea744d1057f2e685e852ad"
 }

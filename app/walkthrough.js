@@ -29,16 +29,16 @@
     },
     {
       title: "Check what already has money",
-      description: "A funding record shows which work has money approved. Open East Orosi’s record to see what it covers.",
+      description: "A funding record shows which work has money approved. Open London Community Services District’s construction record.",
       area: "#example-card",
       action: "Open the funding record",
       run: openFundingRecord,
     },
     {
       title: "Try the same budget again",
-      description: "Leave East Orosi out and see who EquiFlow picks with the same budget.",
+      description: "Set aside London and see who EquiFlow picks with the same $500M budget.",
       area: "#example-card",
-      action: "See the plan without East Orosi",
+      action: "See the plan without London",
       run: reviewExample,
     },
   ];
@@ -175,7 +175,7 @@
 
   function openFundingRecord() {
     $("#example-source").open = true;
-    showFeedback("The record is for the connection project. The links show how we know.", "#example-source");
+    showFeedback("The source identifies the construction agreement and the scope it covers.", "#example-source");
   }
 
   function reviewExample() {
@@ -209,6 +209,7 @@
       $("#find-example").click();
       const review = new URL($("#detail-review").href);
       review.searchParams.set("walkthrough", String(firstReviewStep));
+      review.searchParams.delete("system");
       location.assign(review);
     } else {
       showStep(step + 1);
@@ -226,6 +227,7 @@
       if (step !== firstReviewStep - 1 || !link) return;
       const review = new URL(link.href);
       review.searchParams.set("walkthrough", String(firstReviewStep));
+      review.searchParams.delete("system");
       link.href = review;
     });
   }

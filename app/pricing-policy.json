@@ -1,0 +1,23 @@
+{
+  "version": "california-effective-capital-v1",
+  "benchmarkYear": 2024,
+  "benchmarkSource": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/documents/needs/2024/2024costassessment.pdf",
+  "types": [
+    {"id": "consolidation", "name": "Physical consolidation", "failing": 93091, "at_risk": 188175, "primary": true},
+    {"id": "centralized", "name": "Centralized treatment", "failing": 13462, "at_risk": null, "primary": true},
+    {"id": "decentralized", "name": "Decentralized treatment", "failing": 4734, "at_risk": null, "primary": true},
+    {"id": "well", "name": "New well", "failing": 73910, "at_risk": 167024},
+    {"id": "oei", "name": "Other essential infrastructure", "failing": 13487, "at_risk": 15963},
+    {"id": "management", "name": "Managerial assistance", "failing": 18834, "at_risk": 17232}
+  ],
+  "published": {
+    "CA5100107": {
+      "namePattern": "robbins",
+      "cost": 8000000,
+      "label": "Robbins arsenic treatment facility",
+      "year": 2025,
+      "kind": "Published grant-funded facility budget; remaining funding need unknown",
+      "source": "https://www.waterboards.ca.gov/press_room/press_releases/2025/pr20250801-SAFER-progress.html"
+    }
+  }
+}

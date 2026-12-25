@@ -1,24 +1,14 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { createHash } = require("node:crypto");
-const { readFileSync } = require("node:fs");
 const path = require("node:path");
 
 const app = path.resolve(__dirname, "../../app");
 const { optimize, SMALL_MAX_CONN } = require(path.join(app, "optimizer.js"));
-const manifest = require(path.join(app, "data/snapshot.json"));
+const { manifest, readHistorical } = require("../pricing-baseline/read.cjs");
 const demo = require("../demo/evidence.json");
-
-function readSnapshotFile(name) {
-  const bytes = readFileSync(path.join(app, "data", name));
-  const sha256 = createHash("sha256").update(bytes).digest("hex");
-  assert.equal(sha256, manifest.sha256[name], "Snapshot hash mismatch for " + name);
-  return JSON.parse(bytes);
-}
-
-const systems = readSnapshotFile("systems.json");
-const fallback = readSnapshotFile("forecast.json").metrics.fallback_at_risk_probability;
+const systems = readHistorical("systems.json");
+const fallback = readHistorical("forecast.json").metrics.fallback_at_risk_probability;
 const eastOrosi = "CA5401003";
 const caseIds = [eastOrosi, "CA3600086", "CA2700728"];
 const budget = 500_000_000;

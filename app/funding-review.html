@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="workspace.css">
 <script defer src="optimizer.js"></script>
 <script defer src="system-labels.js"></script>
+<script defer src="project-pricing.js"></script>
 <script defer src="funding-review-model.js"></script>
 <script defer src="funding-review.js"></script>
 <script defer src="walkthrough.js"></script>
@@ -55,17 +56,16 @@
         <h2 id="scenario-title">Try it with a real project</h2>
         <div class="example-card" id="example-card">
           <div class="example-heading">
-            <h3>East Orosi</h3>
+            <h3>London Community Services District</h3>
             <span class="example-badge" id="example-state">Construction funded</span>
           </div>
-          <p>East Orosi's project will connect it to a nearby system that can supply its drinking water. The State Water Board approved money for that work.</p>
+          <p>The State Water Board documents a construction agreement for London Community Services District (CA5410017).</p>
           <details class="example-source" id="example-source">
             <summary>See the funding record</summary>
-            <p>The State Water Board announced the funding. Tulare County reported that construction started.</p>
             <ul id="example-sources"></ul>
           </details>
-          <p>Try leaving the whole East Orosi water system out of this example to see who else the budget could help.</p>
-          <button class="primary" type="button" id="east" aria-controls="review-outcome">See the plan without East Orosi</button>
+          <p>Set aside this system and rerun the budget. The screening is system-wide, so check for other needs at the same system.</p>
+          <button class="primary" type="button" id="east" aria-controls="review-outcome">See the plan without London</button>
         </div>
         <details class="review-settings">
           <summary>Change the budget or try more projects</summary>
@@ -75,14 +75,14 @@
           </div>
           <p class="subtle">Small systems have 500 or fewer water connections.</p>
           <button type="button" id="all">Set aside all funded examples</button>
-          <details><summary>How the model works</summary><p class="subtle">This example uses an equity weight of 1, a five-year estimate for systems at risk, and costs without route adjustments. A water system can have other needs even when one of its projects already has money.</p></details>
+          <details><summary>How the model works</summary><p class="subtle">Opening from a system detail carries the planner settings. The guided example uses its own $500M budget, 30% small-system priority and current effective prices.</p></details>
         </details>
       </section>
 
       <section class="panel review-outcome" id="review-outcome" aria-labelledby="result-title">
         <h2 id="result-title" tabindex="-1">What changes in the plan?</h2>
         <p id="review-budget" class="subtle"></p>
-        <p class="review-setting-note">This example has its own settings, separate from the Funding planner.</p>
+        <p class="review-setting-note" id="review-pricing"></p>
         <dl class="review-stats review-plan-counts">
           <div><dt>Systems in the starting plan</dt><dd id="before-count"></dd></div>
           <div id="after-plan" hidden><dt>Systems in the new plan</dt><dd id="after-count"></dd></div>

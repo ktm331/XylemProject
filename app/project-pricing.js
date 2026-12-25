@@ -1,36 +1,77 @@
-/* Published solution averages are scope benchmarks, in source-year dollars. */
+/* Shared price selection for the California system-level planning model. */
 (function (root) {
-  const source = "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/documents/needs/2024/2024costassessment.pdf";
-  const types = [
-    {id: "consolidation", name: "Physical consolidation", failing: 93091, at_risk: 188175},
-    {id: "centralized", name: "Centralized treatment", failing: 13462, at_risk: null},
-    {id: "decentralized", name: "Decentralized treatment", failing: 4734, at_risk: null},
-    {id: "well", name: "New well", failing: 73910, at_risk: 167024},
-    {id: "oei", name: "Other essential infrastructure", failing: 13487, at_risk: 15963},
-    {id: "management", name: "Managerial assistance", failing: 18834, at_risk: 17232}
-  ];
+  "use strict";
+  let policy;
+  const modes = {effective: "Current effective prices", blended: "Current blended estimates", historical: "Original frozen prices"};
+  const configure = (data) => { policy = data; };
+  const validCost = (amount) => Number.isFinite(amount) && amount >= 0;
+
   function estimate(system, ids) {
-    if (!Array.isArray(ids) || !ids.length) return null;
-    // K-12 averages use a different population; no silent community-rate substitution.
-    if (/school|elementary|high school|academy/i.test(system.name)) return null;
-    const n = Number(system.conn);
-    if (!Number.isFinite(n) || n <= 0) return null;
-    const selected = [...new Set(ids)].map(id => types.find(t => t.id === id));
-    if (selected.some(t => !t || t[system.failing ? "failing" : "at_risk"] == null)) return null;
-    // Consolidation and stand-alone treatment are alternative primary solutions.
-    if (selected.filter(t => ["consolidation", "centralized", "decentralized"].includes(t.id)).length > 1) return null;
-    return {cost: Math.round(n * selected.reduce((v, t) => v + t[system.failing ? "failing" : "at_risk"], 0)),
-      label: selected.map(t => t.name).join(" + "), year: 2024, source};
+    if (!Array.isArray(ids) || !ids.length || /school|elementary|high school|academy/i.test(system.name)) return null;
+    const connections = Number(system.conn);
+    if (!Number.isFinite(connections) || connections <= 0) return null;
+    const key = system.failing ? "failing" : "at_risk";
+    const selected = [...new Set(ids)].map(id => policy.types.find(type => type.id === id));
+    if (selected.some(type => !type || type[key] == null) || selected.filter(type => type.primary).length > 1) return null;
+    return {
+      cost: Math.round(connections * selected.reduce((sum, type) => sum + type[key], 0)),
+      label: selected.map(type => type.name).join(" + "), year: policy.benchmarkYear, source: policy.benchmarkSource,
+    };
   }
-  const known = {
-    CA5100107: {namePattern: /robbins/i, cost: 8000000, label: "Robbins arsenic treatment facility", year: 2025,
-      kind: "Published grant-funded facility budget; remaining funding need unknown",
-      source: "https://water.waterboards.ca.gov/press_room/press_releases/2025/pr20250801-SAFER-progress.html"}
-  };
+
   function verified(system) {
-    const p = known[system.id];
-    return p && p.namePattern.test(system.name) ? p : null;
+    const record = policy.published[system.id];
+    return record && new RegExp(record.namePattern, "i").test(system.name) ? record : null;
   }
-  root.XylemPricing = {source, types, estimate, verified};
-  if (typeof module !== "undefined") module.exports = root.XylemPricing;
+
+  function resolve(system, {mode = "effective", scopes = {}, route = null, multiplier = 1} = {}) {
+    if (!Object.hasOwn(modes, mode) || !Number.isFinite(multiplier) || multiplier < 0.5 || multiplier > 2) {
+      throw new Error("Invalid pricing mode or sensitivity multiplier");
+    }
+    const blended = {cost: system.cost, method: mode === "historical" ? "historical" : "blended",
+      year: policy.benchmarkYear, label: modes[mode === "historical" ? "historical" : "blended"], source: policy.benchmarkSource};
+    const scope = mode === "effective" ? estimate(system, scopes[system.id]) : null;
+    const published = mode === "effective" ? verified(system) : null;
+    let basis = blended;
+    if (scope) basis = {...scope, method: "scope-benchmark"};
+    else if (published) basis = {...published, method: "published-budget"};
+    else if (mode === "effective" && route?.viable && validCost(route.cost) && (!validCost(blended.cost) || route.cost < blended.cost)) {
+      basis = {...blended, cost: route.cost, method: "route-screening", label: "Consolidate into " + route.receiver_name};
+    }
+    const appliedMultiplier = basis.method === "published-budget" || mode === "historical" ? 1 : multiplier;
+    const cost = validCost(basis.cost) ? basis.cost * appliedMultiplier : null;
+    return {cost, unadjustedCost: validCost(basis.cost) ? basis.cost : null, year: basis.year,
+      label: cost === null ? "Unknown" : basis.label, method: cost === null ? "unknown" : basis.method,
+      source: basis.source, currency: "USD", multiplier: appliedMultiplier};
+  }
+
+  function readScenario(params, systems, defaults, maxBudget, initialReserve = defaults.small_reserve) {
+    function read(key, fallback, min, max, step) {
+      if (!params.get(key)?.trim()) return fallback;
+      const value = Number(params.get(key));
+      return Number.isFinite(value) ? Math.min(max, Math.max(min, Number((Math.round(value / step) * step).toFixed(10)))) : fallback;
+    }
+    let saved = {};
+    try { saved = JSON.parse(params.get("projects") || "{}") ?? {}; } catch { /* Invalid shared scope data. */ }
+    const scopes = Object.fromEntries(systems.filter(s => estimate(s, saved[s.id])).map(s => [s.id, saved[s.id]]));
+    return { b: read("b", 500, 25, maxBudget, 5), l: read("l", defaults.lambda_eq, 0, 3, .1),
+      h: read("h", defaults.horizon_years, 1, 10, 1), v: params.get("v") === "fixed" ? "fixed" : "fc",
+      a: read("a", defaults.at_risk_weight, .1, 1, .05), r: read("r", initialReserve, 0, .6, .05),
+      c: Number(params.get("c")) ? 1 : 0, m: read("m", 1, .5, 2, .05),
+      mode: params.get("pricing") === "blended" ? "blended" : "effective", scopes };
+  }
+
+  function verifyPolicy(build, load) {
+    if (!build.sha256["pricing-policy.json"]) throw new Error("Missing pricing policy digest");
+    return load("pricing-policy.json", build.sha256["pricing-policy.json"]).then(configure);
+  }
+
+  const api = {configure, verifyPolicy, estimate, verified, resolve, readScenario, modes,
+    get types() { return policy.types; }, get source() { return policy.benchmarkSource; },
+    get version() { return policy.version; }};
+  if (typeof module === "undefined") root.XylemPricing = api;
+  else {
+    configure(require("./pricing-policy.json"));
+    module.exports = api;
+  }
 })(typeof window === "undefined" ? globalThis : window);

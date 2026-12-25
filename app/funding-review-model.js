@@ -3,6 +3,7 @@
   "use strict";
 
   const optimizer = typeof module === "undefined" ? root.XylemOpt : require("./optimizer.js");
+  const pricing = typeof module === "undefined" ? root.XylemPricing : require("./project-pricing.js");
   const { UNIT, SMALL_MAX_CONN } = optimizer;
   const rounded = (cost) => Math.max(1, Math.ceil(cost / UNIT)) * UNIT;
   const stageInfo = {
@@ -12,7 +13,7 @@
     unknown: ["Project funding unverified", "Verify current project scope, readiness and funding."],
   };
 
-  function prepare(systems, fallback) {
+  function prepare(systems, fallback, scenario = {mode: "historical"}, routes = {}) {
     const means = systems.map((system) => {
       const values = system.eq.filter((value) => value !== null);
       return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
@@ -21,9 +22,12 @@
     const middle = Math.floor(observed.length / 2);
     const median = observed.length % 2 ? observed[middle] : (observed[middle - 1] + observed[middle]) / 2;
     return systems.map((system, index) => {
-      const risk = system.failing ? 1 : 1 - Math.pow(1 - (system.pf ?? fallback), 5);
-      const benefit = system.pop * risk * (1 + (means[index] ?? median));
-      return { ...system, benefit };
+      const risk = system.failing ? 1 : scenario.v === "fixed" ? scenario.a
+        : 1 - Math.pow(1 - (system.pf ?? fallback), scenario.h ?? 5);
+      const benefit = system.pop * risk * (1 + (scenario.l ?? 1) * (means[index] ?? median));
+      const price = pricing.resolve(system, {mode: scenario.mode, scopes: scenario.scopes,
+        route: scenario.c ? routes[system.id] : null, multiplier: scenario.m});
+      return {...system, cost: price.cost, price, benefit};
     });
   }
 
@@ -117,7 +121,7 @@
     }).join(",");
   }
 
-  const api = { stageInfo, prepare, compare, summarize, safeSource, validateLocal, csvLine };
+  const api = { stageInfo, prepare, choose, compare, summarize, safeSource, validateLocal, csvLine };
   if (typeof module === "undefined") root.XylemFundingReview = api;
   else module.exports = api;
 })(typeof window === "undefined" ? globalThis : window);

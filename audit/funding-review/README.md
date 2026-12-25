@@ -46,3 +46,11 @@ Run `node tools/evaluate_funding_review.cjs` from the repository root for exact 
 - Chrome and Edge passed navigation from the original planner, both screening presets, links from changed systems to records, CSV reconciliation, local record save and removal, keyboard tracking, and a 320 px viewport check.
 - All 121 existing Python tests passed. The seven JavaScript tests passed, including the two previously existing name checks. All 110 original browser and Python allocation parity cases matched.
 - A separate Python replay matched the modeled totals and every changed ID in the five-budget comparison. The static integrity check verified the frozen snapshot and current app build.
+
+## Current V2.1 replay
+
+The results above describe the original frozen price snapshot. The current sealed snapshot retains the smoothed 2024 blended model. The live default uses the published Robbins budget as an explicit exception. At $500M with zero small-system priority, the default still selects 76 systems, with a reported population sum of 366,486 and $490,434,387 in selected costs. Robbins falls outside those selections.
+
+At $500M and 30% priority, the live initial plan selects 90 systems at $488,778,447. London Community Services District (CA5410017), documented in construction agreement 5410017-003C, is in the starting plan. Setting it aside removes London and adds CA2000602, CA3601085, CA5010007 and CA5400711. At these revised prices, setting aside East Orosi changes no membership. These are system-wide screening simulations.
+
+The current receipt records settings, membership and model results. Replay with `node tests/current_effective_pricing.cjs` and check Python selection and row-level price parity with `python -m pytest tests/test_effective_pricing.py`. The historical tests and case study validate original snapshot hashes and preserve the original expectations. [Current replay receipt](current-scenarios.json)

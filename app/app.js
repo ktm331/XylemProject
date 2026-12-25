@@ -11,10 +11,19 @@
     if (!r.ok) throw new Error("Missing presentation build receipt");
     return r.json();
   });
+  await XylemPricing.verifyPolicy(build, async (name, expected) => {
+    const response = await fetch(name, {cache: "no-store"});
+    if (!response.ok) throw new Error("Missing pricing policy");
+    const bytes = await response.arrayBuffer();
+    const actual = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join("");
+    if (actual !== expected) throw new Error("Pricing policy hash mismatch");
+    return JSON.parse(new TextDecoder().decode(bytes));
+  });
   const snapshot = await fetch("data/snapshot.json", {cache: "no-store"}).then(r => {
     if (!r.ok) throw new Error("Missing snapshot manifest; run pipeline/seal_snapshot.py");
     return r.json();
   });
+  if (build.snapshot_id !== snapshot.id) throw new Error("Snapshot and build differ");
   async function loadData(name) {
     const response = await fetch("data/" + name, {cache: "no-store"});
     if (!response.ok) throw new Error("Missing snapshot data: " + name);
@@ -42,14 +51,11 @@
   XylemLabels.apply(systems);
 
   const N = systems.length;
-  const baseCost = systems.map((s) => XylemPricing.verified(s)?.cost || s.cost);
-  const scopes = {};
-  try {
-    const saved = JSON.parse(new URLSearchParams(location.hash.slice(1)).get("projects") || "{}");
-    for (const s of systems) if (XylemPricing.estimate(s, saved[s.id])) scopes[s.id] = saved[s.id];
-  } catch (_) { /* Invalid shared scope falls back to the saved model. */ }
-  const scopeKey = () => JSON.stringify(scopes);
-  const costs = baseCost.slice();   // effective cost; rewritten in run() when consolidation routes are switched on
+  const frozenCosts = systems.map(s => s.cost);
+  const baseCost = systems.map(s => XylemPricing.resolve(s).cost);
+  const costs = baseCost.slice();
+  const prices = new Array(N);
+  const appliedPrices = new Set();
   const pops = systems.map((s) => s.pop);
   const conns = systems.map((s) => s.conn);
   const failing = systems.map((s) => (s.failing ? 1 : 0));
@@ -61,29 +67,15 @@
   const med = (() => { const v = eqRaw.filter((x) => x !== null).sort((a, b) => a - b); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; })();
   const eq = eqRaw.map((x) => (x === null ? med : x));
 
-  const DEF = { b: 500, l: summary.defaults.lambda_eq, h: summary.defaults.horizon_years, v: "fc", a: summary.defaults.at_risk_weight, r: summary.defaults.small_reserve, c: 0, m: 1 };
+  const DEF = { b: 500, l: summary.defaults.lambda_eq, h: summary.defaults.horizon_years, v: "fc", a: summary.defaults.at_risk_weight, r: summary.defaults.small_reserve, c: 0, m: 1, mode: "effective" };
   const BMIN = 25, BMAX = Math.round(totalCost / 1e6 / 5) * 5;
   const posToBudget = (t) => Math.round(BMIN * Math.pow(BMAX / BMIN, t / 100) / 5) * 5;
   const budgetToPos = (b) => Math.round((Math.log(b / BMIN) / Math.log(BMAX / BMIN)) * 100);
 
   const st = Object.assign({}, DEF, { color: "plan", poly: true, tab: "plan", routes: true, shade: "none", hot: false, hubs: false });
-  function controlNumber(p, key, fallback, min, max, step) {
-    if (!p.has(key) || !p.get(key).trim()) return fallback;
-    const value = Number(p.get(key));
-    if (!Number.isFinite(value)) return fallback;
-    return Math.min(max, Math.max(min, Number((Math.round(value / step) * step).toFixed(10))));
-  }
-  (function readHash() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    st.b = controlNumber(p, "b", st.b, BMIN, BMAX, 5);
-    st.l = controlNumber(p, "l", st.l, 0, 3, 0.1);
-    st.a = controlNumber(p, "a", st.a, 0.1, 1, 0.05);
-    st.r = controlNumber(p, "r", st.r, 0, 0.6, 0.05);
-    if (p.has("c")) st.c = +p.get("c") ? 1 : 0;
-    st.m = controlNumber(p, "m", st.m, 0.5, 2, 0.05);
-    st.h = controlNumber(p, "h", st.h, 1, 10, 1);
-    if (p.has("v")) st.v = p.get("v") === "fixed" ? "fixed" : "fc";
-  })();
+  const {scopes, ...shared} = XylemPricing.readScenario(new URLSearchParams(location.hash.slice(1)), systems, summary.defaults, BMAX);
+  Object.assign(st, shared);
+  const scopeKey = () => JSON.stringify(scopes);
 
   $("#snap").textContent = `SAFER snapshot ${String(summary.snapshot).slice(0, 10)} · ${fmtN(summary.all_systems)} systems · ${fmtN(N)} Failing or At-Risk · ${fmtN(totalPeople)} people · forecast ${snapshot.id.slice(0, 12)} · UI build ${build.id.slice(0, 12)}`;
 
@@ -92,12 +84,18 @@
   // consolidation route cost replaces the average-based cost where the route is viable and cheaper
   const viaRoute = new Uint8Array(N);
   function applyCosts() {
+    appliedPrices.clear();
     for (let i = 0; i < N; i++) {
-      const r = RT[systems[i].id];
-      const project = XylemPricing.estimate(systems[i], scopes[systems[i].id]);
-      viaRoute[i] = !project && st.c && r && r.viable && r.cost < baseCost[i] ? 1 : 0;
-      costs[i] = (project ? project.cost : viaRoute[i] ? r.cost : baseCost[i]) * st.m;
-      systems[i].cost = costs[i]; systems[i].lo = Math.round(costs[i] * 0.5); systems[i].hi = Math.round(costs[i] * 2);
+      const price = XylemPricing.resolve({...systems[i], cost: frozenCosts[i]}, {
+        mode: st.mode, scopes, route: st.c ? RT[systems[i].id] : null, multiplier: st.m,
+      });
+      prices[i] = price;
+      appliedPrices.add(price.method);
+      viaRoute[i] = Number(price.method === "route-screening");
+      costs[i] = price.cost;
+      systems[i].cost = price.cost;
+      systems[i].lo = price.method === "published-budget" ? null : Math.round(price.cost * 0.5);
+      systems[i].hi = price.method === "published-budget" ? null : Math.round(price.cost * 2);
     }
   }
   function run() {
@@ -121,7 +119,11 @@
     // stability at nearest precomputed budget
     const bs = summary.budgets_musd;
     let k = 0, bd = 1e9; bs.forEach((b, j) => { const d = Math.abs(Math.log(b / st.b)); if (d < bd) { bd = d; k = j; } });
-    plan.stabK = k; plan.stabOK = !systems.some(s => XylemPricing.verified(s)) && !Object.keys(scopes).length && bd < Math.log(1.6) && !st.c && st.v === "fc" && st.l <= 2 && st.r === 0 && st.m === 1; plan.stabBudget = bs[k];   // stress tests ran on average-based costs
+    plan.stabK = k;
+    plan.stabBudget = bs[k];
+    plan.stabOK = appliedPrices.size === 1 && appliedPrices.has("blended") &&
+      costs.every((cost, i) => cost === frozenCosts[i]) && bd < Math.log(1.6) &&
+      !st.c && st.v === "fc" && st.l <= 2 && st.r === 0 && st.m === 1;
     const strong = plan.stabOK ? chosen.filter((i) => systems[i].p[k] >= 0.5).length / Math.max(1, chosen.length) : null;
     plan.robust = strong;
   }
@@ -166,7 +168,7 @@
     return `<h4>${esc(s.name)}</h4><div class="mute">${esc(s.county)} County · ${s.failing ? "Failing" : "At-Risk"} · ${esc(s.dac)}</div>
       <div class="r"><span>People served</span><b>${fmtN(s.pop)}</b></div>
       <div class="r"><span>Connections</span><b>${fmtN(s.conn)}</b></div>
-      <div class="r"><span>Modelled cost</span><b>${fmtM(s.cost)} (${fmtM(s.lo)}–${fmtM(s.hi)})</b></div>
+      <div class="r"><span>Modelled cost</span><b>${fmtM(s.cost)} · ${esc(prices[i].label)}</b></div>
       <div class="r"><span>Cost per person</span><b>$${fmtN(s.cost / s.pop)}</b></div>
       <div class="r"><span>In plan</span><b>${plan.inPlan[i] ? "Yes" : "No"}</b></div>
       <div class="r"><span>Funded in</span><b>${stab}</b></div>
@@ -276,7 +278,7 @@
   // ---------- cost scenarios: how often is each system selected when its cost estimate is wrong? ----------
   let scen = null;
   function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  const scenarioKey = () => [st.b, st.l, st.h, st.v, st.a, st.r, st.c, st.m, scopeKey()].join();
+  const scenarioKey = () => [st.b, st.l, st.h, st.v, st.a, st.r, st.c, st.m, st.mode, XylemPricing.version, scopeKey()].join();
   let scenarioGeneration = 0;
   async function runScenarios() {
     const btn = $("#runScen"), out = $("#scenOut"), K = 40, rand = rng(11), hits = new Uint16Array(N);
@@ -325,7 +327,7 @@
     d.innerHTML = `<span class="eyebrow">${esc(s.id)} · ${esc(s.county)} County</span><h3 id="detailTitle" tabindex="-1">${esc(s.name)}</h3><button class="x" aria-label="Close" id="detailX">×</button>
       <div class="mute">${s.failing ? "Failing" : "At-Risk"} · ${fmtN(s.pop)} people served · ${fmtN(s.conn)} connections · ${esc(s.dac)}</div>
       <div class="grid"><div><span class="l">In this plan</span><b>${plan.inPlan[i] ? "Selected" : "Not selected"}</b></div>
-      <div><span class="l">Estimated cost</span><b>${fmtM(s.cost)}</b></div><div><span class="l">Illustrative cost range</span><b>${fmtM(s.lo)}–${fmtM(s.hi)}</b></div>
+      <div><span class="l">Estimated cost</span><b>${fmtM(s.cost)}</b><small>${esc(prices[i].label)} · ${prices[i].year} USD</small></div><div><span class="l">Illustrative cost range</span><b>${s.lo == null ? "Unknown" : fmtM(s.lo) + "–" + fmtM(s.hi)}</b></div>
       <div><span class="l">Weighted priority score</span><b>${fmtN(plan.ben[i])}</b></div>
       ${s.pv != null ? `<div><span class="l">Diagnostic violation estimate (unvalidated)</span><b>${pct(s.pv, 0)}</b></div>` : ""}
       <div><span class="l">Selected when costs vary</span><b>${fresh ? `${scen.hits[i]} of ${scen.K} scenarios` : plan.stabOK ? pct(s.p[plan.stabK]) + " of stress tests" : "run the scenarios"}</b></div></div>
@@ -334,7 +336,7 @@
     review.id = "detail-review";
     review.className = "detail-review";
     const reviewParams = new URLSearchParams({system: s.id});
-    if (location.hash) reviewParams.set("scenario", location.hash.slice(1));
+    reviewParams.set("scenario", scenarioParams().toString());
     review.href = "funding-review.html?" + reviewParams;
     review.textContent = "Check for existing funding";
     d.appendChild(review);
@@ -354,7 +356,7 @@
     $("#applyProject").onclick = () => {
       const ids = [...picker.querySelectorAll("input:checked")].map(x => x.dataset.project);
       if (!XylemPricing.estimate(s, ids)) { $("#projectError").textContent = "Choose an available scope with at most one primary solution: consolidation, centralized treatment or decentralized treatment."; return; }
-      scopes[s.id] = ids; update();
+      scopes[s.id] = ids; st.mode = "effective"; update();
     };
     $("#clearProject").onclick = () => { delete scopes[s.id]; update(); };
     if (focusedId) $("#" + focusedId)?.focus({preventScroll: true});
@@ -535,7 +537,7 @@
       <h3>Stress test</h3>
       <p>${summary.n_scenarios} scenarios. In each, costs are multiplied by a county-level error drawn from the observed county errors above and a per-system lognormal error (σ ${summary.sigma_system}), and the equity weight (0–2) and the forecast horizon (1–10 years) are redrawn. The optimizer is re-run at $100M, $250M, $500M, $1B and $2B. Stability is the share of scenarios in which a system is funded, not a probability of successful remediation. Stored scenarios use no small-system reserve, routes off and a cost multiplier of 1.</p>
       <h3>Saved comparison before project budget corrections</h3>
-      <p>This historical table uses the frozen blended estimates, before the Robbins correction and any selected scope scenarios. The live map and plan tables use current project costs.</p>
+      <p>This snapshot table uses current blended estimates. The live plan can use published budgets, explicit scope benchmarks or approximate routes. The cost multiplier applies to modeled amounts; published budgets stay fixed.</p>
       <div class="scroll"><table><thead><tr><th>Budget</th><th class="num">Optimizer people</th><th class="num">Status-first people</th><th class="num">Ratio</th><th class="num">Optimizer systems</th><th class="num">Status-first systems</th></tr></thead><tbody>
       ${cmp.map((r) => `<tr><td>$${fmtN(r.budget_musd)}M</td><td class="num">${fmtN(r.optimizer.people)}</td><td class="num">${fmtN(r.status_first_baseline.people)}</td><td class="num">${(r.optimizer.people / r.status_first_baseline.people).toFixed(2)}×</td><td class="num">${r.optimizer.systems}</td><td class="num">${r.status_first_baseline.systems}</td></tr>`).join("")}</tbody></table></div>
       <p class="mute">Status-first = fund Failing systems before At-Risk, largest first, until the money runs out. This is a simple stand-in, not the state's actual process, which also weighs readiness, willingness and technical assistance needs.</p>
@@ -650,15 +652,17 @@
       const budget = Math.min(BMAX, Number(button.dataset.preset) || BMAX);
       button.setAttribute("aria-pressed", String(budget === st.b));
     });
+    $("#pricingMode").value = st.mode;
     $("#lamLabel").textContent = st.l.toFixed(1); $("#horLabel").textContent = st.h + " yr"; $("#arwLabel").textContent = pct(st.a);
     $("#horWrap").hidden = st.v !== "fc"; $("#arwWrap").hidden = st.v === "fc";
     document.querySelectorAll("[data-val]").forEach((x) => x.classList.toggle("on", x.dataset.val === st.v)); $("#resLabel").textContent = pct(st.r); $("#mulLabel").textContent = st.m.toFixed(2) + "×";
   }
-  function writeHash() {
-    const p = new URLSearchParams({ b: st.b, l: st.l, h: st.h, v: st.v, a: st.a, r: st.r, c: st.c, m: st.m });
-    if (Object.keys(scopes).length) p.set("projects", scopeKey());
-    history.replaceState(null, "", "#" + p.toString());
+  function scenarioParams() {
+    const params = new URLSearchParams({ b: st.b, l: st.l, h: st.h, v: st.v, a: st.a, r: st.r, c: st.c, m: st.m, pricing: st.mode });
+    if (Object.keys(scopes).length) params.set("projects", scopeKey());
+    return params;
   }
+  function writeHash() { history.replaceState(null, "", "#" + scenarioParams()); }
   // One polite, atomic summary after a quiet interval. Never announce table redraws
   // or the forty intermediate scenario iterations. Real speech needs human QA.
   let announcementTimer = null, lastPlanKey = scenarioKey(), scenarioCancelled = false;
@@ -718,14 +722,16 @@
     // Flush pending control changes so the display and CSV describe one plan.
     commitUpdate();
     const q = (x) => `"${String(x == null ? "" : x).replace(/"/g, '""')}"`;
-    const head = ["water_system_id", "name", "county", "status", "people", "connections", "cost_usd", "cost_per_person", "solution", "snapshot_probability", "allocation_weight", "forecast_source", "stability_pct", "economic_status", "hotspot_z"];
+    const head = ["water_system_id", "name", "county", "status", "people", "connections", "cost_usd", "cost_per_person", "solution", "snapshot_probability", "allocation_weight", "forecast_source", "stability_pct", "economic_status", "hotspot_z", "pricing_mode", "pricing_method", "price_year", "pricing_source", "applied_multiplier"];
     const rows = plan.chosen.map((i) => { const s = systems[i];
       return [s.id, s.name, s.county, s.failing ? "Failing" : "At-Risk", s.pop, s.conn, s.cost, Math.round(s.cost / s.pop),
-        XylemPricing.estimate(s, scopes[s.id])?.label || (viaRoute[i] ? `Consolidate into ${RT[s.id].receiver_name}` : XylemPricing.verified(s) ? XylemPricing.verified(s).label + " (2025 published budget)" : "Modelled average"),
-        s.pf == null ? "" : s.pf, s.failing ? 1 : st.v === "fc" ? 1 - Math.pow(1 - s.pf, st.h) : st.a, s.forecast_source, plan.stabOK ? Math.round(s.p[plan.stabK] * 100) : "", s.dac, gis && gis.z[s.id] !== undefined ? gis.z[s.id] : ""].map(q).join(","); });
-    const blob = new Blob([`# Budget_USD ${st.b * 1e6}; selected_systems ${plan.chosen.length}; modeled_people ${plan.people}; modeled_cost_usd ${plan.spent}; scenario ${new URLSearchParams({b:st.b,l:st.l,h:st.h,v:st.v,a:st.a,r:st.r,c:st.c,m:st.m})}; stability_budget_musd ${plan.stabOK ? plan.stabBudget : "unavailable"}\n# Snapshot ${snapshot.id}; UI_build ${build.id}; diagnostic snapshot estimates; annual failure probabilities and constant-annual-risk horizon conversion unvalidated.\n# EquiFlow funding plan: budget ${fmtM(st.b * 1e6)}, equity ${st.l}, ${st.v === "fc" ? "forecast horizon " + st.h + " yr" : "fixed At-Risk share " + pct(st.a)}, small-system reserve ${pct(st.r)}, routes ${st.c}, cost multiplier ${st.m}; stability ${plan.stabOK ? "stored at " + plan.stabBudget + "M, no reserve/routes, multiplier 1" : "unavailable for these controls"}; reach is modeled population, not measured intervention benefit; costs modeled; routes approximate\n`, head.join(",") + "\n" + rows.join("\n")], { type: "text/csv" });
+        prices[i].label,
+        s.pf == null ? "" : s.pf, s.failing ? 1 : st.v === "fc" ? 1 - Math.pow(1 - (s.pf ?? AT_RISK_RATE), st.h) : st.a, s.forecast_source, plan.stabOK ? Math.round(s.p[plan.stabK] * 100) : "", s.dac, gis && gis.z[s.id] !== undefined ? gis.z[s.id] : "",
+        st.mode, prices[i].method, prices[i].year, prices[i].source, prices[i].multiplier].map(q).join(","); });
+    const blob = new Blob([`# Budget_USD ${st.b * 1e6}; selected_systems ${plan.chosen.length}; modeled_people ${plan.people}; modeled_cost_usd ${plan.spent}; scenario ${scenarioParams()}; pricing_policy ${XylemPricing.version}; stability_budget_musd ${plan.stabOK ? plan.stabBudget : "unavailable"}\n# Snapshot ${snapshot.id}; UI_build ${build.id}; diagnostic snapshot estimates; annual failure probabilities and constant-annual-risk horizon conversion unvalidated.\n# EquiFlow funding plan: budget ${fmtM(st.b * 1e6)}, equity ${st.l}, ${st.v === "fc" ? "forecast horizon " + st.h + " yr" : "fixed At-Risk share " + pct(st.a)}, small-system reserve ${pct(st.r)}, routes ${st.c}, cost multiplier ${st.m}; stability ${plan.stabOK ? "stored at " + plan.stabBudget + "M, no reserve/routes, multiplier 1" : "unavailable for these controls"}; reach is modeled population, not measured intervention benefit; costs modeled; routes approximate\n`, head.join(",") + "\n" + rows.join("\n")], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "equiflow-funding-plan.csv"; a.click(); URL.revokeObjectURL(a.href);
   });
+  $("#pricingMode").onchange = e => { st.mode = e.target.value; update(); };
   $("#cons").checked = !!st.c;
   $("#cons").addEventListener("change", (e) => { st.c = e.target.checked ? 1 : 0; update(); });
   $("#routes").addEventListener("change", (e) => { st.routes = e.target.checked; restyle(); });
