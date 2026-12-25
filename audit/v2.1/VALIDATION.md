@@ -17,7 +17,7 @@ The integration branch starts from draft PR head `1c6a49d3ede88a11c0cec0eb2c7723
 | Stalled or failed maps | Not reported in draft | Three forced scenarios passed, preserving the current default allocation and CSV |
 | Classic release browser suite | Pending browser QA | 23 Chromium checks pass. The 3D overlay check uses a deterministic synthetic basemap with terrain disabled. |
 | Historical and current classic CSV parity | Historical fixture exports | 59 archived and freshly exported files independently checked in the Python optimizer |
-| Accessibility automation | Existing suite | 15 pass, 1 fail in full run. No automated violations on default, expanded, Methods, and 320 px scans. Live 3D layout passed, but keyboard focus was not retained in the 3D budget check following the viewport sweep. |
+| Accessibility automation | Existing suite | 15 pass, 1 fail in full run. No automated violations on default, expanded, Methods, and 320 px scans. Live 3D layout passed, but keyboard focus was not retained in the 3D budget check following the viewport sweep. A fresh attempt timed out while activating the live 3D control. |
 | V2 browser smoke | Not reported in draft | Pass in Chromium and tested widths 1440, 1024, 768, 390 and 320 |
 | Daggett and Terrace workflow | Missing | Pass in Chromium. Real evidence packet, cancellation, receipt export and reload, concurrent IndexedDB write, custom registry import through project creation, and corridor profile and GeoJSON export using synthetic input. |
 
@@ -67,4 +67,4 @@ The synthetic Node/Linux portfolio benchmark solved 100, 500, 1,062 and 2,000 ca
 
 [Classic Chromium check receipt](classic-browser-suite.json) · [Historical and current CSV verification](csv-python-parity.json)
 
-[Accessibility check receipt](accessibility-checks.json)
+[Accessibility full-run receipt](accessibility-checks.json) · [Live 3D control retry](accessibility-live-retry.json)

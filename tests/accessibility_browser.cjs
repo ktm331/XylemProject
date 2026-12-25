@@ -11,7 +11,7 @@ const AXE=process.env.XYLEM_AXE;
 assert.ok(AXE && fs.existsSync(AXE), 'Set XYLEM_AXE to installed axe.min.js');
 fs.mkdirSync(OUT,{recursive:true});
 const results={started:new Date().toISOString(),scope:'Browser automation, DOM mutations and computed layout; no physical phone, native zoom or spoken screen-reader testing.',checks:[],scans:[],browsers:[]};
-const check=async(name,fn)=>{try{results.checks.push({name,status:'PASS',evidence:await fn()});}catch(e){results.checks.push({name,status:'FAIL',error:e.stack});}fs.writeFileSync(path.join(OUT,'progress.json'),JSON.stringify(results,null,2));console.log(results.checks.at(-1).status+' '+name);};
+const check=async(name,fn)=>{if(process.env.XYLEM_QA_FILTER&&!name.includes(process.env.XYLEM_QA_FILTER))return;try{results.checks.push({name,status:'PASS',evidence:await fn()});}catch(e){results.checks.push({name,status:'FAIL',error:e.stack});}fs.writeFileSync(path.join(OUT,'progress.json'),JSON.stringify(results,null,2));console.log(results.checks.at(-1).status+' '+name);};
 async function ready(page,hash='') {await page.goto(URL+'/?accessibility='+Date.now()+hash,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__xylem);}
 async function settled(page) {await page.waitForFunction(()=>['b','l','h','v','a','r','c','m'].every(k=>new URLSearchParams(location.hash.slice(1)).get(k)===String(__xylem.st[k])));}
 async function control(page,id,value) {await page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},String(value));await settled(page);}
@@ -135,9 +135,16 @@ for(const channel of (process.env.XYLEM_CHROMIUM ? ['chromium'] : ['chrome','mse
   }return {allocationFeatures:await p.evaluate(()=>Xylem3D.map().getSource('sys')._data.features.length),layouts:evidence};
  });
  await check(channel+' 3D budget value text while focused',async()=>{
-  await p.setViewportSize({width:960,height:1000});const slider=p.locator('[data-bud]');await slider.focus();await p.keyboard.press('ArrowRight');await settled(p);
-  const state=await slider.evaluate(e=>({text:e.getAttribute('aria-valuetext'),label:document.querySelector('[data-bl]').textContent,active:document.activeElement===e}));
-  assert.ok(state.text?.startsWith('$'));assert.equal(state.text,state.label);assert.equal(state.active,true);return state;
+  await p.setViewportSize({width:960,height:1000});await ready(p);
+  await p.waitForFunction(()=>Xylem3D.map()?.getSource('sys')?._data.features.length>0,null,{timeout:30000});
+  await p.locator('[data-view="3d"]').click();
+  const slider=p.locator('[data-bud]');await slider.waitFor({state:'visible'});await slider.focus();
+  const startingValue=await slider.inputValue();
+  assert.equal(await slider.evaluate(e=>document.activeElement===e),true,'Initial 3D budget focus');
+  await p.keyboard.press('ArrowRight');await settled(p);
+  const state=await slider.evaluate(e=>({text:e.getAttribute('aria-valuetext'),label:document.querySelector('[data-bl]').textContent,active:document.activeElement===e,status:document.querySelector('#mapStatus').textContent}));
+  assert.ok(state.text?.startsWith('$'));assert.equal(state.text,state.label);assert.equal(state.active,true,state.status);
+  assert.notEqual(await slider.inputValue(),startingValue);return state;
  });
  await live.close();await browser.close();
 }

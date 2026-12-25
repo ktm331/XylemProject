@@ -1,0 +1,23 @@
+{
+  "started": "2026-12-25T01:33:14.510Z",
+  "scope": "Browser automation, DOM mutations and computed layout; no physical phone, native zoom or spoken screen-reader testing.",
+  "checks": [
+    {
+      "name": "chromium 3D budget value text while focused",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-view=\"3d\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"\" type=\"button\" data-view=\"3d\" aria-pressed=\"false\">3D terrain</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at /workspace/XylemProject/tests/accessibility_browser.cjs:140:39\n    at async check (/workspace/XylemProject/tests/accessibility_browser.cjs:14:166)\n    at async /workspace/XylemProject/tests/accessibility_browser.cjs:137:2"
+    }
+  ],
+  "scans": [],
+  "browsers": [
+    {
+      "channel": "chromium",
+      "version": "156.0.8078.79"
+    }
+  ],
+  "finished": "2026-12-25T01:34:12.104Z",
+  "summary": {
+    "passed": 0,
+    "failed": 1
+  }
+}
