@@ -1,6 +1,7 @@
 // EquiFlow local scope ledger. Frozen snapshot data is read-only.
 export const VERSION = 1;
-export const MODEL = 'scope-exact-v1';
+export const MODEL = 'scope-highs-milp-v2';
+const HISTORICAL_MODEL = 'scope-exact-v1';
 export const STAGES = ['identified','scoping','feasibility','planning/design','application','agreement','construction','commissioning','completion/monitoring','on hold','canceled'];
 export const KINDS = ['planning','interim water','treatment','distribution','storage','connection','source','operations','other'];
 export const FUNDS = ['unknown','potential','applied','under review','awarded','executed/committed','disbursement','closed','withdrawn'];
@@ -37,6 +38,17 @@ export function validateStore(s, ids, snapshotId) {
     assert(Array.isArray(p.alternatives)&&unique(p.alternatives.map(a=>a.id)),'Invalid alternatives.');
     for(const a of p.alternatives) assert(nonempty(a.id)&&nonempty(a.name,200)&&isMoney(a.capex)&&isMoney(a.opex)&&isMoney(a.renewal)&&isMoney(a.salvage)&&Number.isInteger(a.renewalYear)&&a.renewalYear>=0&&a.renewalYear<=100&&Number.isInteger(a.life)&&a.life>0&&a.life<=100&&year(a.year)&&safeURL(a.source),'Invalid alternative.');
     assert(Array.isArray(p.readiness)&&p.readiness.every(r=>nonempty(r.label)&&['unknown','reviewed','not met'].includes(r.state)&&typeof r.note==='string'),'Invalid readiness record.');
+    if(p.planning!==undefined) {
+      const q=p.planning;
+      assert(q && Object.keys(q).every(k=>['schedule','eligiblePrograms','requires','exclusiveGroups'].includes(k)),'Invalid planning options.');
+      for(const key of ['eligiblePrograms','requires','exclusiveGroups']) {
+        const list=q[key]??[];
+        assert(Array.isArray(list)&&unique(list)&&list.every(id=>nonempty(id,100)),'Invalid planning reference.');
+      }
+      const schedule=q.schedule??{};
+      assert(typeof schedule==='object'&&!Array.isArray(schedule)&&Object.entries(schedule).every(([y,v])=>/^\d{4}$/.test(y)&&isMoney(v)),'Invalid implementation schedule.');
+      assert((q.requires??[]).every(id=>pids.has(id)&&id!==p.id),'Unmatched scope prerequisite.');
+    }
     if(p.outcomes!==undefined) assert(Array.isArray(p.outcomes)&&p.outcomes.every(o=>nonempty(o.measure)&&nonempty(o.unit)&&finite(o.baseline,-1e12,1e12)&&finite(o.followup,-1e12,1e12)&&validDate(o.date)&&safeURL(o.source)),'Invalid observed outcome.');
   }
   assert(unique(s.agreements.map(a=>a.id)),'Duplicate agreement IDs.');
@@ -54,7 +66,7 @@ export function validateStore(s, ids, snapshotId) {
   assert(s.views.every(v=>v&&nonempty(v.name,80)&&v.filter&&typeof v.filter.query==='string'&&['all','failing','risk'].includes(v.filter.status)&&typeof v.filter.county==='string'&&['all','small','large'].includes(v.filter.size)&&['all','recorded','unknown'].includes(v.filter.evidence)&&['name','population','cost'].includes(v.filter.order)),'Invalid saved filter view.');
   assert(unique(s.scenarios.map(r=>r.scenarioHash)),'Duplicate scenario receipts.');
   for(const r of s.scenarios) {
-    assert(r&&r.model===MODEL&&r.inputs?.snapshotId===snapshotId&&r.inputs?.model===MODEL&&isMoney(r.inputs.budget)&&Array.isArray(r.inputs.candidates)&&r.result&&Array.isArray(r.result.ids)&&isMoney(r.result.cost)&&r.result.cost<=r.inputs.budget&&finite(r.result.score)&&r.result.greedy&&Array.isArray(r.result.greedy.ids)&&/^[a-f0-9]{64}$/.test(r.scenarioHash)&&/^[a-f0-9]{64}$/.test(r.resultHash),'Invalid scenario receipt.');
+    assert(r&&[MODEL,HISTORICAL_MODEL].includes(r.model)&&typeof r.inputs?.snapshotId==='string'&&r.inputs?.model===r.model&&isMoney(r.inputs.budget)&&Array.isArray(r.inputs.candidates)&&r.result&&Array.isArray(r.result.ids)&&isMoney(r.result.cost)&&r.result.cost<=r.inputs.budget&&finite(r.result.score)&&r.result.greedy&&Array.isArray(r.result.greedy.ids)&&/^[a-f0-9]{64}$/.test(r.scenarioHash)&&/^[a-f0-9]{64}$/.test(r.resultHash),'Invalid scenario receipt.');
     assert(r.inputs.candidates.every(c=>c&&nonempty(c.id)&&nonempty(c.name,200)&&Array.isArray(c.systems)&&c.finance&&(c.cost===null||isMoney(c.cost))&&finite(c.score)&&finite(c.population)),'Invalid scenario candidates.');
   }
   assert(s.audit.every(e=>e&&nonempty(e.id)&&nonempty(e.actor)&&nonempty(e.action)&&typeof e.at==='string'&&nonempty(e.rationale,1000)),'Invalid audit event.');
@@ -102,10 +114,18 @@ export function scopeCandidates(store,systems,costCase,priceYear,eligibleStages)
   return store.projects.map(p=>{
     const f=finance(p,store.agreements,costCase);
     const members=p.systems.map(id=>lookup.get(id));
-    const population=members.reduce((n,s)=>n+s.pop,0);
-    const score=members.reduce((n,s)=>n+s.pop*(s.failing?1:.5),0);
+    const population=members.reduce((n,s)=>n+(s.pop??0),0);
+    const score=members.reduce((n,s)=>n+(s.pop??0)*(s.failing===true?1:s.failing===false?.5:0),0);
+    const equityScore=members.reduce((sum,s)=>{
+      const values=s.eq.filter(value=>value!==null);
+      return sum+(values.length?(s.pop??0)*values.reduce((a,b)=>a+b,0)/values.length:0);
+    },0);
+    const readinessScore=p.readiness.filter(r=>r.state==='reviewed').length;
+    const regions=new Set(members.map(s=>s.county).filter(Boolean));
     let reason=p.excluded?'Tracked/excluded scope':!eligibleStages.includes(p.stage)?'Stage not eligible':!p.cost?'Unknown scope cost':p.cost.year!==priceYear?'Price year differs':f.unmatchedYear||f.unreviewed||f.unknown?'Unresolved financing':f.gap===0?'No new financing gap':null;
-    return {id:p.id,name:p.name,systems:p.systems,cost:f.gap,score,population,reason,finance:f};
+    return {id:p.id,name:p.name,systems:p.systems,cost:f.gap,score,population,reason,finance:f,
+      equityScore,readinessScore,small:members.every(s=>s.conn!=null&&s.conn<=500),
+      region:regions.size===1?[...regions][0]:null,...(p.planning??{})};
   });
 }
 // Exact bounded enumeration, one scope per beneficiary system (conservative overlap guard).
