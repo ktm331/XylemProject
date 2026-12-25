@@ -1,0 +1,40 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "note": "Synthetic workload, first case includes WebAssembly initialization",
+  "measurement": [
+    {
+      "candidates": 100,
+      "elapsedMs": 708,
+      "status": "optimal",
+      "incumbent": true,
+      "gap": 0,
+      "selected": 34
+    },
+    {
+      "candidates": 500,
+      "elapsedMs": 1117,
+      "status": "optimal",
+      "incumbent": true,
+      "gap": 0,
+      "selected": 167
+    },
+    {
+      "candidates": 1062,
+      "elapsedMs": 1904,
+      "status": "optimal",
+      "incumbent": true,
+      "gap": 0,
+      "selected": 349
+    },
+    {
+      "candidates": 2000,
+      "elapsedMs": 4190,
+      "status": "optimal",
+      "incumbent": true,
+      "gap": 0,
+      "selected": 660
+    }
+  ]
+}

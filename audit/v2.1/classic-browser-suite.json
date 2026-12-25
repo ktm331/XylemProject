@@ -1,0 +1,1408 @@
+{
+  "started": "2026-12-25T01:25:19.022Z",
+  "checks": [
+    {
+      "name": "chromium default 100M CSV/display",
+      "status": "PASS",
+      "evidence": {
+        "controls": {
+          "b": 100,
+          "l": 1,
+          "h": 5,
+          "v": "fc",
+          "a": 0.5,
+          "r": 0,
+          "c": 0,
+          "m": 1,
+          "mode": "effective",
+          "color": "plan",
+          "poly": true,
+          "tab": "plan",
+          "routes": true,
+          "shade": "none",
+          "hot": false,
+          "hubs": false
+        },
+        "systems": 10,
+        "people": 130530,
+        "cost": 98634831,
+        "small": 3,
+        "stabilityAvailable": false
+      }
+    },
+    {
+      "name": "chromium default 250M CSV/display",
+      "status": "PASS",
+      "evidence": {
+        "controls": {
+          "b": 250,
+          "l": 1,
+          "h": 5,
+          "v": "fc",
+          "a": 0.5,
+          "r": 0,
+          "c": 0,
+          "m": 1,
+          "mode": "effective",
+          "color": "plan",
+          "poly": true,
+          "tab": "plan",
+          "routes": true,
+          "shade": "none",
+          "hot": false,
+          "hubs": false
+        },
+        "systems": 42,
+        "people": 255091,
+        "cost": 244403958,
+        "small": 23,
+        "stabilityAvailable": false
+      }
+    },
+    {
+      "name": "chromium default 500M CSV/display",
+      "status": "PASS",
+      "evidence": {
+        "controls": {
+          "b": 500,
+          "l": 1,
+          "h": 5,
+          "v": "fc",
+          "a": 0.5,
+          "r": 0,
+          "c": 0,
+          "m": 1,
+          "mode": "effective",
+          "color": "plan",
+          "poly": true,
+          "tab": "plan",
+          "routes": true,
+          "shade": "none",
+          "hot": false,
+          "hubs": false
+        },
+        "systems": 76,
+        "people": 366486,
+        "cost": 490434387,
+        "small": 38,
+        "stabilityAvailable": false
+      }
+    },
+    {
+      "name": "chromium default 1000M CSV/display",
+      "status": "PASS",
+      "evidence": {
+        "controls": {
+          "b": 1000,
+          "l": 1,
+          "h": 5,
+          "v": "fc",
+          "a": 0.5,
+          "r": 0,
+          "c": 0,
+          "m": 1,
+          "mode": "effective",
+          "color": "plan",
+          "poly": true,
+          "tab": "plan",
+          "routes": true,
+          "shade": "none",
+          "hot": false,
+          "hubs": false
+        },
+        "systems": 160,
+        "people": 640238,
+        "cost": 980744251,
+        "small": 103,
+        "stabilityAvailable": false
+      }
+    },
+    {
+      "name": "chromium default 2000M CSV/display",
+      "status": "PASS",
+      "evidence": {
+        "controls": {
+          "b": 2000,
+          "l": 1,
+          "h": 5,
+          "v": "fc",
+          "a": 0.5,
+          "r": 0,
+          "c": 0,
+          "m": 1,
+          "mode": "effective",
+          "color": "plan",
+          "poly": true,
+          "tab": "plan",
+          "routes": true,
+          "shade": "none",
+          "hot": false,
+          "hubs": false
+        },
+        "systems": 328,
+        "people": 1156953,
+        "cost": 1961557793,
+        "small": 240,
+        "stabilityAvailable": false
+      }
+    },
+    {
+      "name": "chromium minimum and maximum budgets",
+      "status": "PASS",
+      "evidence": {
+        "low": {
+          "controls": {
+            "b": 25,
+            "l": 1,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 4,
+          "people": 36378,
+          "cost": 24455404,
+          "small": 2,
+          "stabilityAvailable": false
+        },
+        "high": {
+          "controls": {
+            "b": 5390,
+            "l": 1,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 1034,
+          "people": 1929856,
+          "cost": 5260990184,
+          "small": 906,
+          "stabilityAvailable": false
+        }
+      }
+    },
+    {
+      "name": "chromium equity reserve routing cost fixed combinations",
+      "status": "PASS",
+      "evidence": [
+        {
+          "controls": {
+            "b": 500,
+            "l": 2,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0.3,
+            "c": 1,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 95,
+          "people": 355142,
+          "cost": 487958477,
+          "small": 67,
+          "stabilityAvailable": false
+        },
+        {
+          "controls": {
+            "b": 500,
+            "l": 3,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0.6,
+            "c": 1,
+            "m": 2,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 80,
+          "people": 168497,
+          "cost": 488471598,
+          "small": 72,
+          "stabilityAvailable": false
+        },
+        {
+          "controls": {
+            "b": 500,
+            "l": 0,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 0.55,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 132,
+          "people": 556021,
+          "cost": 482804346.75000024,
+          "small": 77,
+          "stabilityAvailable": false
+        },
+        {
+          "controls": {
+            "b": 500,
+            "l": 1,
+            "h": 5,
+            "v": "fixed",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 46,
+          "people": 702801,
+          "cost": 494519040,
+          "small": 19,
+          "stabilityAvailable": false
+        },
+        {
+          "controls": {
+            "b": 25,
+            "l": 1,
+            "h": 5,
+            "v": "fixed",
+            "a": 1,
+            "r": 0.6,
+            "c": 1,
+            "m": 0.5,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 30,
+          "people": 52406,
+          "cost": 20792523,
+          "small": 29,
+          "stabilityAvailable": false
+        },
+        {
+          "controls": {
+            "b": 2000,
+            "l": 2,
+            "h": 10,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 305,
+          "people": 1384425,
+          "cost": 1964845448,
+          "small": 210,
+          "stabilityAvailable": false
+        }
+      ]
+    },
+    {
+      "name": "chromium rapid control changes then immediate export",
+      "status": "PASS",
+      "evidence": {
+        "controls": {
+          "b": 500,
+          "l": 3,
+          "h": 5,
+          "v": "fc",
+          "a": 0.5,
+          "r": 0.3,
+          "c": 0,
+          "m": 0.55,
+          "mode": "effective",
+          "color": "plan",
+          "poly": true,
+          "tab": "plan",
+          "routes": true,
+          "shade": "none",
+          "hot": false,
+          "hubs": false
+        },
+        "systems": 139,
+        "people": 548505,
+        "cost": 481875318.6500002,
+        "small": 88,
+        "stabilityAvailable": false
+      }
+    },
+    {
+      "name": "chromium cost scenarios complete and cancel on changed controls",
+      "status": "PASS",
+      "evidence": {
+        "complete": "2 of 4 funded systems were chosen in at least 80% of 40 scenarios. Open a system to see its count.",
+        "cancelled": "Controls changed. Run cost scenarios for this plan."
+      }
+    },
+    {
+      "name": "chromium selected detail refresh and fixed-share popup",
+      "status": "PASS",
+      "evidence": {
+        "id": "CA0105009",
+        "before": "CA0105009 · ALAMEDA COUNTY\nMountain House School\n×\nAt-Risk · 50 people served · 1 connections · Miss/Indet\nIn this plan\nNot selected\nEstimated cost\n$0.2M\nCurrent blended estimates · 2024 USD\nIllustrative cost range\n$0.1M–$0.4M\nWeighted priority score\n12\nDiagnostic violation estimate (unvalidated)\n0%\nSelected when costs vary\nrun the scenarios\nConsolidate intoCity Of Mountain House\nRoute1.53 mi · $3.6M ($3,602,251/conn)\nMeets the state's funding viability test\nCheck for existing funding\nProject pricing: scope unspecified",
+        "after": "CA0105009 · ALAMEDA COUNTY\nMountain House School\n×\nAt-Risk · 50 people served · 1 connections · Miss/Indet\nIn this plan\nNot selected\nEstimated cost\n$0.4M\nCurrent blended estimates · 2024 USD\nIllustrative cost range\n$0.2M–$0.9M\nWeighted priority score\n12\nDiagnostic violation estimate (unvalidated)\n0%\nSelected when costs vary\nrun the scenarios\nConsolidate intoCity Of Mountain House\nRoute1.53 mi · $3.6M ($3,602,251/conn)\nMeets the state's funding viability test\nCheck for existing funding\nProject pricing: scope unspecified",
+        "updatedPopup": "Mountain House School\nAlameda County · At-Risk · Miss/Indet\nPeople served\n50\nConnections\n1\nModelled cost\n$0.4M · Current blended estimates\nCost per person\n$8,904\nIn plan\nNo\nFunded in\nunavailable for these controls\nFunding since 2017\nYes\nExploratory 5-year weight\n21%\nAnnual and multi-year risk unvalidated; constant annual risk assumed for forecast weights.\nHotspot score (25 km)\n-0.8\nConsolidate into\nCity Of Mountain House\nRoute\n1.53 mi · $3.6M ($3,602,251/conn)\nMeets the state's funding viability test",
+        "popup": "Mountain House School\nAlameda County · At-Risk · Miss/Indet\nPeople served\n50\nConnections\n1\nModelled cost\n$0.4M · Current blended estimates\nCost per person\n$8,904\nIn plan\nNo\nFunded in\nunavailable for these controls\nFunding since 2017\nYes\nFixed At-Risk share\n50%\nAnnual and multi-year risk unvalidated; constant annual risk assumed for forecast weights.\nHotspot score (25 km)\n-0.8\nConsolidate into\nCity Of Mountain House\nRoute\n1.53 mi · $3.6M ($3,602,251/conn)\nMeets the state's funding viability test"
+      }
+    },
+    {
+      "name": "chromium keyboard controls tabs sort and inspect",
+      "status": "PASS",
+      "evidence": {
+        "rangeName": "Funding budget",
+        "valueText": "$535M",
+        "focus": {
+          "outline": "none",
+          "width": "3px"
+        }
+      }
+    },
+    {
+      "name": "chromium planner search and linked project evidence",
+      "status": "PASS",
+      "evidence": {
+        "budget": 250,
+        "system": "East Orosi"
+      }
+    },
+    {
+      "name": "chromium walkthrough uses live planner and funding review",
+      "status": "PASS",
+      "evidence": {
+        "added": "4",
+        "removed": "1"
+      }
+    },
+    {
+      "name": "chromium map colors synchronize and routes agree",
+      "status": "FAIL",
+      "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /workspace/XylemProject/tests/release_browser.cjs:173:16\n    at async check (/workspace/XylemProject/tests/release_browser.cjs:15:132)\n    at async /workspace/XylemProject/tests/release_browser.cjs:163:3"
+    },
+    {
+      "name": "chromium invalid shared controls normalize",
+      "status": "PASS",
+      "evidence": {
+        "b": 500,
+        "l": 0,
+        "h": 5,
+        "v": "fc",
+        "a": 0.1,
+        "r": 0.6,
+        "c": 0,
+        "m": 1,
+        "mode": "effective",
+        "color": "plan",
+        "poly": true,
+        "tab": "plan",
+        "routes": true,
+        "shade": "none",
+        "hot": false,
+        "hubs": false
+      }
+    },
+    {
+      "name": "chromium desktop screenshot and map load",
+      "status": "PASS",
+      "evidence": {
+        "canvas": 1,
+        "status": "2D basemap unavailable. Saved system boundaries, allocations and CSV export remain available.",
+        "allocationFeatures": 0,
+        "allBackgroundRequestsIdle": false
+      }
+    },
+    {
+      "name": "chromium mobile 390px and 320px layout and export",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "width": 320,
+          "scrollWidth": 320
+        },
+        {
+          "controls": {
+            "b": 100,
+            "l": 2,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0.3,
+            "c": 1,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 43,
+          "people": 107970,
+          "cost": 94557817,
+          "small": 38,
+          "stabilityAvailable": false
+        }
+      ]
+    },
+    {
+      "name": "chromium uncaught browser errors",
+      "status": "PASS",
+      "evidence": {
+        "errors": [],
+        "failedRequests": [
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/20/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/21/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/20/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/21/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/20/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/21/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/19/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/22/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/19/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/22/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/19/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/22/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/18/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/23/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/18/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/23/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/18/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/23/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          }
+        ]
+      }
+    },
+    {
+      "name": "failure all-external-offline",
+      "status": "PASS",
+      "evidence": {
+        "status": "2D basemap unavailable. Saved system boundaries, allocations and CSV export remain available.",
+        "csv": {
+          "controls": {
+            "b": 500,
+            "l": 1,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 76,
+          "people": 366486,
+          "cost": 490434387,
+          "small": 38,
+          "stabilityAvailable": false
+        }
+      }
+    },
+    {
+      "name": "failure style-failure",
+      "status": "PASS",
+      "evidence": {
+        "status": "3D map style unavailable. Switched to 2D; allocations and CSV remain available.",
+        "csv": {
+          "controls": {
+            "b": 500,
+            "l": 1,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 76,
+          "people": 366486,
+          "cost": 490434387,
+          "small": 38,
+          "stabilityAvailable": false
+        }
+      }
+    },
+    {
+      "name": "failure missing-3d-library",
+      "status": "PASS",
+      "evidence": {
+        "status": "3D map library unavailable. The 2D map, allocations and CSV remain available.",
+        "csv": {
+          "controls": {
+            "b": 500,
+            "l": 1,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 76,
+          "people": 366486,
+          "cost": 490434387,
+          "small": 38,
+          "stabilityAvailable": false
+        }
+      }
+    },
+    {
+      "name": "failure webgl-unavailable",
+      "status": "PASS",
+      "evidence": {
+        "status": "3D graphics unavailable. Switched to 2D; allocations and CSV remain available.",
+        "csv": {
+          "controls": {
+            "b": 500,
+            "l": 1,
+            "h": 5,
+            "v": "fc",
+            "a": 0.5,
+            "r": 0,
+            "c": 0,
+            "m": 1,
+            "mode": "effective",
+            "color": "plan",
+            "poly": true,
+            "tab": "plan",
+            "routes": true,
+            "shade": "none",
+            "hot": false,
+            "hubs": false
+          },
+          "systems": 76,
+          "people": 366486,
+          "cost": 490434387,
+          "small": 38,
+          "stabilityAvailable": false
+        }
+      }
+    },
+    {
+      "name": "failure mixed-snapshot",
+      "status": "PASS",
+      "evidence": {
+        "text": "Snapshot could not be loaded: Snapshot hash mismatch: systems.json"
+      }
+    }
+  ],
+  "browsers": [
+    {
+      "channel": "chromium",
+      "version": "156.0.8078.79"
+    }
+  ],
+  "limitations": [
+    "Mobile viewport/touch emulation only; physical iOS/Safari and screen readers not tested."
+  ],
+  "finished": "2026-12-25T01:26:36.440Z",
+  "summary": {
+    "passed": 22,
+    "failed": 1
+  }
+}

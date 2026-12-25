@@ -1,15 +1,16 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import json,sys
-out=Path('audit/v2-workspace')
+import json,os,sys
+out=Path(os.getenv('XYLEM_QA_OUT','audit/v2-workspace'))
+url=os.getenv('XYLEM_QA_URL','http://127.0.0.1:8885')
 out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
- browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+ browser=p.chromium.launch(executable_path=os.getenv('XYLEM_CHROMIUM'),headless=True,args=['--no-sandbox'])
  ctx=browser.new_context(viewport={'width':1440,'height':900})
  page=ctx.new_page()
  errors=[]
  page.on('pageerror',lambda e: errors.append(str(e)))
- page.goto('http://127.0.0.1:8885/v2/',wait_until='networkidle')
+ page.goto(url+'/v2/',wait_until='networkidle')
  page.get_by_role('heading',name='System explorer').wait_for()
  assert page.locator('#systemTable tbody tr').count()==25
  page.screenshot(path=str(out/'systems-desktop.png'),full_page=True)
@@ -56,6 +57,6 @@ with sync_playwright() as p:
   if w==390: page.screenshot(path=str(out/'systems-mobile.png'),full_page=True)
  assert not errors,errors
  # baseline browser smoke independent of V2
- legacy=ctx.new_page();legacy.goto('http://127.0.0.1:8885/',wait_until='domcontentloaded');legacy.locator('#snap').wait_for();legacy.wait_for_function("document.querySelector('#snap').textContent.includes('2026-11-02')",timeout=20000);legacy.screenshot(path=str(out/'legacy-desktop.png'),full_page=True)
+ legacy=ctx.new_page();legacy.goto(url+'/',wait_until='domcontentloaded');legacy.locator('#snap').wait_for();legacy.wait_for_function("document.querySelector('#snap').textContent.includes('2026-11-02')",timeout=20000);legacy.screenshot(path=str(out/'legacy-desktop.png'),full_page=True)
  print(json.dumps({'v2_browser_flow':'PASS','breakpoints':[1440,1024,768,390,320],'page_errors':errors,'legacy_snapshot_loaded':True}))
  browser.close()

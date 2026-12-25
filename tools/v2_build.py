@@ -15,6 +15,10 @@ def current_receipt():
     body = {"schema": 1, "legacy_build": legacy["id"], "snapshot_id": legacy["snapshot_id"], "sha256": files}
     return {**body, "id": hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()}
 
+def write():
+    (V2 / "build.json").write_text(json.dumps(current_receipt(), indent=2) + "\n", encoding="utf-8")
+
+
 def verify():
     expected = json.loads((V2 / "build.json").read_text())
     if expected != current_receipt():
@@ -23,7 +27,7 @@ def verify():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--write"]:
-        (V2 / "build.json").write_text(json.dumps(current_receipt(), indent=2) + "\n", encoding="utf-8")
+        write()
     elif sys.argv[1:]:
         raise SystemExit("Usage: v2_build.py [--write]")
     print(json.dumps({"result": "PASS", "v2_build": verify()["id"]}))

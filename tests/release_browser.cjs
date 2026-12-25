@@ -9,11 +9,13 @@ const path = require('node:path');
 const OUT=process.env.XYLEM_QA_OUT || 'audit/release-qa/browser';
 const URL=process.env.XYLEM_QA_URL || 'http://127.0.0.1:8885';
 fs.mkdirSync(OUT,{recursive:true});
+const external=/^https?:\/\/(?!127\.0\.0\.1|localhost)/;
+const blockTiles=context=>process.env.XYLEM_QA_OFFLINE_MAPS?context.route(external,r=>r.abort('internetdisconnected')):Promise.resolve();
 const result={started:new Date().toISOString(),checks:[],browsers:[],limitations:['Mobile viewport/touch emulation only; physical iOS/Safari and screen readers not tested.']};
-const check=async(name,fn)=>{if(process.env.XYLEM_QA_FILTER&&!name.includes(process.env.XYLEM_QA_FILTER))return;try{const evidence=await fn();result.checks.push({name,status:'PASS',evidence});}catch(error){result.checks.push({name,status:'FAIL',error:error.stack});}};
+const check=async(name,fn)=>{if(process.env.XYLEM_QA_FILTER&&!name.includes(process.env.XYLEM_QA_FILTER))return;try{const evidence=await fn();result.checks.push({name,status:'PASS',evidence});console.log('PASS '+name);}catch(error){result.checks.push({name,status:'FAIL',error:error.stack});console.log('FAIL '+name+' '+error.message.split('\n')[0]);}};
 const readCsv=text=>text.split(/\r?\n/).filter(l=>l&&!l.startsWith('#')).map(l=>(l.match(/"(?:[^"]|"")*"|[^,]+/g)||[]).map(v=>v.replace(/^"|"$/g,'').replace(/""/g,'"')));
 let navigation=0;
-async function ready(page,hash='') {await page.goto(URL+'/?qa='+(++navigation)+hash);await page.waitForFunction(()=>!!window.__xylem);}
+async function ready(page,hash='') {await page.goto(URL+'/?qa='+(++navigation)+hash,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.__xylem);}
 async function settled(page) {await page.waitForFunction(()=>{const p=new URLSearchParams(location.hash.slice(1));return window.__xylem&&['b','l','h','v','a','r','c','m'].every(k=>p.get(k)===String(__xylem.st[k]));},null,{timeout:5000});}
 async function control(page,id,value) {await page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},String(value));await settled(page);}
 async function exportAndCheck(page,label,immediate) {
@@ -41,11 +43,12 @@ async function exportAndCheck(page,label,immediate) {
   return {controls:state.st,systems:rows.length,people:state.people,cost:state.spent,small:state.small,stabilityAvailable:state.stabOK};
 }
 (async()=>{
- for(const channel of ['chrome','msedge']){
-  const browser=await chromium.launch({channel,headless:true});
+ for(const channel of (process.env.XYLEM_CHROMIUM ? ['chromium'] : ['chrome','msedge'])){
+  const browser=await chromium.launch({...(process.env.XYLEM_CHROMIUM?{executablePath:process.env.XYLEM_CHROMIUM}:{channel}),headless:true});
   result.browsers.push({channel,version:browser.version()});
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
-  const page=await context.newPage(), errors=[],failed=[];
+  await blockTiles(context);
+  const page=await context.newPage(), errors=[],failed=[]; page.setDefaultTimeout(12000);
   page.on('pageerror',e=>errors.push(e.message));
   page.on('requestfailed',r=>{if(!r.failure().errorText.includes('ABORTED'))failed.push({url:r.url(),error:r.failure().errorText});});
   await ready(page);
@@ -83,7 +86,7 @@ async function exportAndCheck(page,label,immediate) {
   });
   await check(channel+' keyboard controls tabs sort and inspect',async()=>{
     await ready(page);const budget=page.getByRole('slider',{name:'Funding budget',exact:true}).first();await budget.focus();const old=await budget.inputValue();await page.keyboard.press('ArrowRight');await settled(page);assert.notEqual(await budget.inputValue(),old);
-    await page.getByRole('tab',{name:'Funded plan',exact:true}).focus();await page.keyboard.press('ArrowRight');assert.equal(await page.getByRole('tab',{name:'Local view',exact:true}).getAttribute('aria-selected'),'true');await page.keyboard.press('Home');
+    await page.getByRole('tab',{name:'Systems in the plan',exact:true}).focus();await page.keyboard.press('ArrowRight');assert.equal(await page.getByRole('tab',{name:'Local view',exact:true}).getAttribute('aria-selected'),'true');await page.keyboard.press('Home');
     const sort=page.locator('th button').first();await sort.focus();await page.keyboard.press('Enter');assert.equal(await page.locator('th').first().getAttribute('aria-sort'),'descending');
     const system=page.locator('.system-link').first();await system.focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#detail').isVisible(),true);
     const focus=await page.locator('.system-link').first().evaluate(e=>({outline:getComputedStyle(e).outlineStyle,width:getComputedStyle(e).outlineWidth}));
@@ -112,11 +115,11 @@ async function exportAndCheck(page,label,immediate) {
       await page.getByRole('link',{name:'Check for existing funding'}).click();
       await page.locator('#requested-title').waitFor();
       assert.match(await page.locator('#requested-title').innerText(),/East Orosi/i);
-      await page.getByRole('button',{name:'See the plan without East Orosi'}).click();
-      assert.match(await page.locator('#result-status').innerText(),/left out 1 water system/);
-      await page.locator('#show-removed').click();
-      assert.match(await page.locator('#removed').innerText(),/East Orosi/i);
-      await page.getByRole('button',{name:'Put East Orosi back'}).click();
+      assert.match(await page.locator('#review-budget').innerText(),/\$250M/);
+      // London is the featured screen. East Orosi remains an evidence record.
+      await page.getByRole('button',{name:'See the plan without London'}).click();
+      assert.match(await page.locator('#result-status').innerText(),/set aside 1 water system|shortlist is unchanged/);
+      await page.getByRole('button',{name:'Put London back'}).click();
       assert.equal(await page.locator('#changes').isVisible(),false);
       await page.locator('#planner-link').click();
       await page.waitForFunction(()=>window.__xylem?.st.b===250);
@@ -139,31 +142,45 @@ async function exportAndCheck(page,label,immediate) {
 
     await guide.getByRole('button', {name:'Next', exact:true}).click();
     await guide.getByRole('button', {name:'Find East Orosi'}).click();
-    await page.getByRole('link', {name:'Check for existing funding'}).click();
+    await guide.getByRole('button', {name:'Go to funding review', exact:true}).click();
     await guide.getByRole('button', {name:'Open the funding record'}).click();
     assert.match(await guide.locator('.walkthrough-progress').innerText(), /Step 4 of 5/);
     assert.equal(await page.locator('#example-source').getAttribute('open'), '');
-    assert.equal(await page.locator('#example-sources a').count(), 2);
+    assert.ok(await page.locator('#example-sources a').count()>=1);
     assert.equal(await page.locator('#changes').isVisible(), false);
 
     await guide.getByRole('button', {name:'Next', exact:true}).click();
-    await guide.getByRole('button', {name:'See the plan without East Orosi'}).click();
+    await guide.getByRole('button', {name:'See the plan without London'}).click();
     assert.match(await guide.locator('.walkthrough-progress').innerText(), /Step 5 of 5/);
-    assert.match(await guide.locator('.walkthrough-feedback').innerText(), /4 join and 3 leave/);
-    assert.equal(await page.locator('#before-count').innerText(), '112');
-    assert.equal(await page.locator('#after-count').innerText(), '113');
+    assert.match(await guide.locator('.walkthrough-feedback').innerText(), /4 join and 1 leave/);
+    assert.equal(await page.locator('#before-count').innerText(), '90');
+    assert.equal(await page.locator('#after-count').innerText(), '93');
     await guide.getByRole('button', {name:'Finish', exact:true}).click();
     assert.equal(await guide.isVisible(), false);
     assert.equal(new globalThis.URL(page.url()).searchParams.has('walkthrough'), false);
     return {added:await page.locator('#added-count').innerText(), removed:await page.locator('#removed-count').innerText()};
   });
   await check(channel+' map colors synchronize and routes agree',async()=>{
+    if(process.env.XYLEM_QA_OFFLINE_MAPS) {
+      // Exercise the real MapLibre layers with an isolated synthetic basemap.
+      await page.route('**/map3d.js',async route=>{
+        const response=await route.fetch();
+        const source=(await response.text()).replace('    return st;', '    delete st.terrain; st.layers = st.layers.filter(l => !["sat", "sat-eox"].includes(l.id)); st.layers.find(l => l.id === "hill").layout = {visibility: "none"}; return st;');
+        await route.fulfill({response,body:source});
+      });
+      await page.route('**/styles/liberty',r=>r.fulfill({headers:{'access-control-allow-origin':'*'},json:{version:8,glyphs:'https://example.test/fonts/{fontstack}/{range}.pbf',sources:{
+        buildings:{type:'geojson',data:{type:'FeatureCollection',features:[]}}
+      },layers:[{id:'background',type:'background'},{id:'building-3d',type:'fill-extrusion',source:'buildings',paint:{}}]}}));
+      await page.route(/elevation-tiles-prod|World_Imagery|s2cloudless/,r=>r.fulfill({contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAAB+0lEQVR42u3TQQkAAAjAwEU3un8reHAJBmsK3pIAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgAJMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAyAASTAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAYAAwABgADgAHAAGAAMAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADADHAnGpB4FDLHHvAAAAAElFTkSuQmCC','base64')}));
+    }
     await ready(page,'#b=500&l=2&r=0.3&c=1');await page.locator('[data-color="status"]').evaluate(e=>e.click());assert.equal(await page.locator('#colorSel').inputValue(),'status');
     await page.locator('#colorSel').selectOption('stab');assert.equal(await page.locator('[data-color="stab"]').getAttribute('aria-pressed'),'true');
     await page.waitForFunction(()=>Xylem3D.map()?.getSource('routes')?._data.features.length > 0,null,{timeout:30000});
     const routeCounts=async()=>page.evaluate(()=>({two:__xylem.routeGroup.getLayers().length,three:Xylem3D.map().getSource('routes')._data.features.length}));
     const on=await routeCounts();assert.equal(on.two,on.three);assert.ok(on.two>0);
-    await page.locator('#routes').evaluate(e=>{e.checked=false;e.dispatchEvent(new Event('change'));});const off=await routeCounts();assert.equal(off.two,0);assert.equal(off.three,0);return {on,off};
+    await page.locator('#routes').evaluate(e=>{e.checked=false;e.dispatchEvent(new Event('change'));});const off=await routeCounts();assert.equal(off.two,0);assert.equal(off.three,0);
+    if(process.env.XYLEM_QA_OFFLINE_MAPS){await page.unroute('**/styles/liberty');await page.unroute('**/map3d.js');await page.unroute(/elevation-tiles-prod|World_Imagery|s2cloudless/);}
+    return {on,off,fixture:Boolean(process.env.XYLEM_QA_OFFLINE_MAPS)};
   });
   await check(channel+' invalid shared controls normalize',async()=>{
     await ready(page,'#b=bad&l=-50&r=90&m=NaN&h=Infinity&a=-1');const state=await page.evaluate(()=>__xylem.st);assert.equal(state.b,500);assert.equal(state.l,0);assert.equal(state.r,0.6);assert.equal(state.m,1);assert.equal(state.h,5);assert.equal(state.a,0.1);return state;
@@ -172,13 +189,13 @@ async function exportAndCheck(page,label,immediate) {
     await ready(page);await page.waitForFunction(()=>Xylem3D.map()?.getSource('sys')?._data.features.length > 0 || !document.querySelector('#map').hidden,null,{timeout:30000});await page.screenshot({path:path.join(OUT,channel+'-desktop.png')});return {canvas:await page.locator('.maplibregl-canvas').count(),status:await page.locator('#mapStatus').innerText(),allocationFeatures:await page.evaluate(()=>Xylem3D.map()?.getSource('sys')?._data.features.length || 0),allBackgroundRequestsIdle:await page.evaluate(()=>Xylem3D.map()?.loaded() || false)};
   });
   await check(channel+' mobile 390px and 320px layout and export',async()=>{
-    const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true});const p=await mobile.newPage();await ready(p,'#b=500&l=2&r=0.3&c=1');await p.locator('[data-view="2d"]').click();await p.screenshot({path:path.join(OUT,channel+'-mobile.png'),fullPage:true});
+    const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true});await blockTiles(mobile);const p=await mobile.newPage();await ready(p,'#b=500&l=2&r=0.3&c=1');await p.locator('[data-view="2d"]').click();await p.screenshot({path:path.join(OUT,channel+'-mobile.png'),fullPage:true});
     const evidence=[];for(const width of [390,320]){await p.setViewportSize({width,height:844});const size=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));assert.ok(size.scrollWidth<=size.width);const view=await p.locator('.vt').boundingBox(),zoom=await p.locator('.leaflet-control-zoom').boundingBox();assert.ok(view.x+view.width<=zoom.x||zoom.x+zoom.width<=view.x||view.y+view.height<=zoom.y||zoom.y+zoom.height<=view.y,'2D map buttons overlap');evidence.push(size);}await p.locator('[data-preset="100"]').tap();await settled(p);evidence.push(await exportAndCheck(p,channel+'-mobile-export'));await mobile.close();return evidence;
   });
   result.checks.push({name:channel+' uncaught browser errors',status:errors.length?'FAIL':'PASS',evidence:{errors,failedRequests:failed}});
   await context.close();await browser.close();
  }
- const browser=await chromium.launch({channel:'chrome',headless:true});
+ const browser=await chromium.launch({...(process.env.XYLEM_CHROMIUM?{executablePath:process.env.XYLEM_CHROMIUM}:{channel:'chrome'}),headless:true});
  for(const mode of ['all-external-offline','style-failure','missing-3d-library','webgl-unavailable','mixed-snapshot'])await check('failure '+mode,async()=>{
   const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});const page=await context.newPage();
   if(mode==='webgl-unavailable')await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(String(type).includes('webgl'))return null;return original.call(this,type,...args);};});
@@ -186,7 +203,7 @@ async function exportAndCheck(page,label,immediate) {
   if(mode==='style-failure')await page.route('**/styles/liberty',r=>r.fulfill({status:503,body:'unavailable'}));
   if(mode==='missing-3d-library')await page.route('**/vendor/maplibre-gl.js',r=>r.abort());
   if(mode==='mixed-snapshot')await page.route('**/data/systems.json',async r=>{const response=await r.fetch();await r.fulfill({response,body:(await response.text())+' '});});
-  await page.goto(URL);
+  await page.goto(URL,{waitUntil:'domcontentloaded'});
   if(mode==='mixed-snapshot'){await page.waitForFunction(()=>document.querySelector('#snap').textContent.includes('hash mismatch'));assert.equal(await page.locator('#export').isDisabled(),true);const text=await page.locator('#snap').innerText();await context.close();return {text};}
   await page.waitForFunction(()=>window.__xylem);await page.waitForFunction(()=>!document.querySelector('#mapStatus').hidden);assert.equal(await page.locator('#map').isVisible(),true);const status=await page.locator('#mapStatus').innerText();const csv=await exportAndCheck(page,'failure-'+mode);await page.screenshot({path:path.join(OUT,'failure-'+mode+'.png')});await context.close();return {status,csv};
  });

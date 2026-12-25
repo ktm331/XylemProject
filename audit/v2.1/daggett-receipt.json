@@ -1,0 +1,275 @@
+{
+  "model": "scope-highs-milp-v2",
+  "inputs": {
+    "snapshotId": "a5c732f77491f35f70bd510bbc30058e6a7232c0eb6bd694ba9ce30f3c50809d",
+    "model": "scope-highs-milp-v2",
+    "costCase": "base",
+    "priceYear": 2024,
+    "budget": 12000000,
+    "eligibleStages": [
+      "identified",
+      "scoping",
+      "feasibility",
+      "planning/design",
+      "application",
+      "agreement",
+      "construction",
+      "commissioning"
+    ],
+    "options": {
+      "objective": "compliance",
+      "smallMinimum": 0,
+      "timeLimit": 8,
+      "required": [],
+      "excluded": [],
+      "regionalMinimums": {},
+      "programs": []
+    },
+    "candidates": [
+      {
+        "id": "case-daggett-capital",
+        "name": "Daggett capital consolidation",
+        "systems": [
+          "CA3600086"
+        ],
+        "cost": 11038500,
+        "score": 795,
+        "population": 795,
+        "reason": null,
+        "finance": {
+          "cost": 11038500,
+          "committed": 0,
+          "pending": 0,
+          "debt": 0,
+          "unmatchedYear": 0,
+          "unreviewed": 0,
+          "unknown": 0,
+          "matchedRecords": 0,
+          "gap": 11038500,
+          "over": 0
+        },
+        "equityScore": 598.068394438286,
+        "readinessScore": 0,
+        "small": true,
+        "region": "San Bernardino"
+      },
+      {
+        "id": "case-daggett-ops",
+        "name": "Daggett administrator operations assistance",
+        "systems": [
+          "CA3600086"
+        ],
+        "cost": null,
+        "score": 795,
+        "population": 795,
+        "reason": "Unknown scope cost",
+        "finance": {
+          "cost": null,
+          "committed": 0,
+          "pending": 0,
+          "debt": 0,
+          "unmatchedYear": 337880,
+          "unreviewed": 0,
+          "unknown": 0,
+          "matchedRecords": 1,
+          "gap": null,
+          "over": null
+        },
+        "equityScore": 598.068394438286,
+        "readinessScore": 0,
+        "small": true,
+        "region": "San Bernardino"
+      },
+      {
+        "id": "case-terrace-capital",
+        "name": "Terrace and City of Colton consolidation",
+        "systems": [
+          "CA3610048"
+        ],
+        "cost": null,
+        "score": 2400,
+        "population": 2400,
+        "reason": "Unknown scope cost",
+        "finance": {
+          "cost": null,
+          "committed": 0,
+          "pending": 0,
+          "debt": 0,
+          "unmatchedYear": 0,
+          "unreviewed": 0,
+          "unknown": 0,
+          "matchedRecords": 0,
+          "gap": null,
+          "over": null
+        },
+        "equityScore": 1631.1083829590186,
+        "readinessScore": 0,
+        "small": false,
+        "region": "San Bernardino"
+      }
+    ],
+    "scopeEvidence": [
+      {
+        "id": "case-daggett-capital",
+        "cost": {
+          "low": null,
+          "base": 11038500,
+          "high": null,
+          "year": 2024,
+          "currency": "USD",
+          "source": "https://www.daggettcsd.org/final-consolidation-feasibility-study",
+          "method": "engineering",
+          "scope": "Physical consolidation through USMC Nebo Base, Alternative 1",
+          "sourceDate": null,
+          "reviewStatus": "reviewed",
+          "assumptions": "2024 is the study-era price basis used for this demonstration; no escalation. Bounds and comparable full-scope recurring O&M are unknown.",
+          "exclusions": "Recurring O&M and later funding-list scope"
+        },
+        "evidence": [
+          {
+            "url": "https://www.daggettcsd.org/final-consolidation-feasibility-study",
+            "date": null,
+            "label": "June 2024 feasibility study, §1.1 and Table 4-1",
+            "note": "Registry and study agree on 795 people and 196 total connections; the study distinguishes 184 residential and 12 commercial.",
+            "state": "historical review"
+          },
+          {
+            "url": "https://waterboards.ca.gov/drinking_water/services/funding/documents/srf/2026/dwsrf-iup-comprehensive-and-fundable-list.xlsx",
+            "date": "2026-12-23",
+            "label": "Grant-PF FL & CL, row 50, EDWG-3610043-001C",
+            "note": "Golden State Water Company is the applicant. Listed PWSIDs are CA3610043 and CA3600086. One PWSID appears twice in the source row. The estimate is $16M in the Grant/PF project-cost column.",
+            "state": "historical review"
+          },
+          {
+            "url": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/docs/2026/daggett-community-accountability-engagement-plan.pdf",
+            "date": null,
+            "label": "March 2026 Community Accountability and Engagement Plan",
+            "note": "",
+            "state": "historical review"
+          }
+        ],
+        "stage": "feasibility",
+        "stageBasis": "Publisher documents reviewed for the demonstration",
+        "excluded": false
+      },
+      {
+        "id": "case-daggett-ops",
+        "cost": null,
+        "evidence": [
+          {
+            "url": "https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf",
+            "date": "2026-06-02",
+            "label": "Executive Director’s report, O&M Summary, D2517009",
+            "note": "The report lists an April 2026 executed agreement for $337,880. The exact execution day and price basis are unknown.",
+            "state": "historical review"
+          }
+        ],
+        "stage": "agreement",
+        "stageBasis": "Publisher documents reviewed for the demonstration",
+        "excluded": false
+      },
+      {
+        "id": "case-terrace-capital",
+        "cost": null,
+        "evidence": [
+          {
+            "url": "https://waterboards.ca.gov/drinking_water/services/funding/documents/srf/2026/dwsrf-iup-comprehensive-and-fundable-list.xlsx",
+            "date": "2026-12-23",
+            "label": "Grant-PF FL & CL, row 49, EDWG-3610014-001C",
+            "note": "Estimated Grant/PF Project Costs: $34,466,327. Listed PWSIDs: CA3610014 and CA3610048. The project column shows 598 connections; the registry has 608. Placement is not an executed award.",
+            "state": "historical review"
+          }
+        ],
+        "stage": "identified",
+        "stageBasis": "Publisher documents reviewed for the demonstration",
+        "excluded": false
+      }
+    ],
+    "agreementEvidence": [
+      {
+        "id": "D2517009",
+        "type": "unknown",
+        "revisions": [
+          {
+            "seq": 1,
+            "total": 337880,
+            "year": null,
+            "currency": "USD",
+            "status": "executed/committed",
+            "reviewed": true,
+            "reviewer": "Public report evidence check",
+            "date": "2026-06-02",
+            "dateBasis": "Publication date; execution was reported in April 2026",
+            "source": "https://www.waterboards.ca.gov/board_info/agendas/2026/jun/06022026-7edrpt.pdf",
+            "allocations": [
+              {
+                "projectId": "case-daggett-ops",
+                "amount": 337880
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "result": {
+    "greedy": {
+      "ids": [
+        "case-daggett-capital"
+      ],
+      "cost": 11038500,
+      "score": 795,
+      "population": 795,
+      "assignments": [
+        {
+          "id": "case-daggett-capital",
+          "program": null,
+          "schedule": {}
+        }
+      ],
+      "status": "feasible heuristic",
+      "unresolved": []
+    },
+    "policy": {
+      "ids": [
+        "case-daggett-capital"
+      ],
+      "cost": 11038500,
+      "score": 795,
+      "population": 795,
+      "assignments": [
+        {
+          "id": "case-daggett-capital",
+          "program": null,
+          "schedule": {}
+        }
+      ],
+      "status": "feasible heuristic",
+      "unresolved": []
+    },
+    "ids": [
+      "case-daggett-capital"
+    ],
+    "cost": 11038500,
+    "score": 795,
+    "population": 795,
+    "assignments": [
+      {
+        "id": "case-daggett-capital",
+        "program": null,
+        "schedule": {}
+      }
+    ],
+    "status": "optimal",
+    "incumbent": true,
+    "gap": 0,
+    "unresolved": [],
+    "decisions": {
+      "case-daggett-ops": "Unknown scope cost",
+      "case-terrace-capital": "Unknown scope cost"
+    }
+  },
+  "scenarioHash": "14de1f463d0beade8f4c9d66422f43d0f477e4bdefc0170c5d6ad57f22cfc684",
+  "resultHash": "17b7b714ec53cb399a26b600d31fec4b3d28b23ca9cfcd36886e615d3050f143",
+  "savedAt": "2026-12-25T01:25:59.344Z"
+}

@@ -93,3 +93,7 @@ The separately reported legacy rank ensemble has AUC 0.832; status-only baseline
 - Costs are modeled, routes approximate, population overlap is not resolved, and readiness, willingness to consolidate, operations costs, domestic wells and state small systems are outside the model. California is the only implemented geography. No user study or measured intervention impact is established.
 
 See [DataSets.md](DataSets.md), [PORTABILITY.md](PORTABILITY.md), [NOVELTY.md](NOVELTY.md) and [GRADING.md](GRADING.md). Inherited self-grades are subjective historical opinions, not verified quality measures.
+
+## EquiFlow V2.1 development candidate
+
+The local development branch includes sourced project pricing and reconciliation, regional workspaces, and the Daggett and Terrace exercise. [Setup, architecture and verification](EQUIFLOW_V2_1.md)

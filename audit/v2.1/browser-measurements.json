@@ -1,0 +1,7 @@
+{
+  "chromium": "156.0.8078.79",
+  "startup_ms": 1067,
+  "filter_ms": 63,
+  "system_selection_ms": 92,
+  "daggett_worker_ms": 334
+}

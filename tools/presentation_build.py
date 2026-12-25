@@ -31,7 +31,10 @@ def verify():
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--write']:
+        from v2_build import write as write_v2
+
         (ROOT/'app/build.json').write_text(json.dumps(current_receipt(), indent=2)+'\n', encoding='utf-8')
+        write_v2()
     elif sys.argv[1:]:
         raise SystemExit('Usage: presentation_build.py [--write]')
     receipt = verify()
