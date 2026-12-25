@@ -1,0 +1,1463 @@
+{
+  "started": "2026-12-25T01:30:03.743Z",
+  "scope": "Browser automation, DOM mutations and computed layout; no physical phone, native zoom or spoken screen-reader testing.",
+  "checks": [
+    {
+      "name": "chromium default axe",
+      "status": "PASS",
+      "evidence": {
+        "label": "chromium-default",
+        "axe": "4.11.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 493
+          }
+        ]
+      }
+    },
+    {
+      "name": "chromium expanded axe",
+      "status": "PASS",
+      "evidence": {
+        "label": "chromium-expanded",
+        "axe": "4.11.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 495
+          }
+        ]
+      }
+    },
+    {
+      "name": "chromium all rendered badge combinations",
+      "status": "PASS",
+      "evidence": {
+        "nodes": 76,
+        "combinations": [
+          {
+            "text": "Failing",
+            "color": "rgb(146, 40, 32)",
+            "background": "rgb(245, 223, 222)",
+            "ratio": 6.476294708026299
+          },
+          {
+            "text": "At-Risk",
+            "color": "rgb(133, 80, 13)",
+            "background": "rgb(248, 234, 214)",
+            "ratio": 5.6279791328866455
+          }
+        ]
+      }
+    },
+    {
+      "name": "chromium Method axe",
+      "status": "PASS",
+      "evidence": {
+        "label": "chromium-method",
+        "axe": "4.11.1",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "color-contrast",
+            "nodes": 28
+          }
+        ]
+      }
+    },
+    {
+      "name": "chromium named Method regions keyboard scroll and escape",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 1280,
+          "index": 0,
+          "label": "Method and tests: Long-term solution table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 0,
+            "maxY": 0
+          },
+          "after": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "width": 1280,
+          "index": 1,
+          "label": "Method and tests: Primary cohort table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 0,
+            "maxY": 0
+          },
+          "after": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "width": 1280,
+          "index": 2,
+          "label": "Method and tests: Stage 1 candidate (top 10 by validation) table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 144,
+            "maxY": 1
+          },
+          "after": {
+            "x": 40,
+            "y": 1
+          }
+        },
+        {
+          "width": 1280,
+          "index": 3,
+          "label": "Method and tests: Stage 2 candidate (top 10 by cross-validation) table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 0,
+            "maxY": 71
+          },
+          "after": {
+            "x": 0,
+            "y": 40
+          }
+        },
+        {
+          "width": 1280,
+          "index": 4,
+          "label": "Method and tests: Snapshot rank diagnostic, 2025 to 2026 table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 0,
+            "maxY": 0
+          },
+          "after": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "width": 1280,
+          "index": 5,
+          "label": "Method and tests: Source dropped table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 0,
+            "maxY": 0
+          },
+          "after": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "width": 1280,
+          "index": 6,
+          "label": "Method and tests: Budget table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 0,
+            "maxY": 0
+          },
+          "after": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "width": 320,
+          "index": 0,
+          "label": "Method and tests: Long-term solution table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 308,
+            "maxY": 0
+          },
+          "after": {
+            "x": 40,
+            "y": 0
+          }
+        },
+        {
+          "width": 320,
+          "index": 1,
+          "label": "Method and tests: Primary cohort table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 431,
+            "maxY": 0
+          },
+          "after": {
+            "x": 40,
+            "y": 0
+          }
+        },
+        {
+          "width": 320,
+          "index": 2,
+          "label": "Method and tests: Stage 1 candidate (top 10 by validation) table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 722,
+            "maxY": 1
+          },
+          "after": {
+            "x": 40,
+            "y": 1
+          }
+        },
+        {
+          "width": 320,
+          "index": 3,
+          "label": "Method and tests: Stage 2 candidate (top 10 by cross-validation) table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 504,
+            "maxY": 71
+          },
+          "after": {
+            "x": 40,
+            "y": 40
+          }
+        },
+        {
+          "width": 320,
+          "index": 4,
+          "label": "Method and tests: Snapshot rank diagnostic, 2025 to 2026 table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 467,
+            "maxY": 0
+          },
+          "after": {
+            "x": 40,
+            "y": 0
+          }
+        },
+        {
+          "width": 320,
+          "index": 5,
+          "label": "Method and tests: Source dropped table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 58,
+            "maxY": 0
+          },
+          "after": {
+            "x": 40,
+            "y": 0
+          }
+        },
+        {
+          "width": 320,
+          "index": 6,
+          "label": "Method and tests: Budget table",
+          "before": {
+            "x": 0,
+            "y": 0,
+            "maxX": 500,
+            "maxY": 0
+          },
+          "after": {
+            "x": 40,
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "chromium card close restores invoking button after redraw",
+      "status": "PASS",
+      "evidence": {
+        "id": "CA1610005",
+        "focus": "<button type=\"button\" class=\"system-link\" data-system=\"CA1610005\">Lemoore, City Of</button>"
+      }
+    },
+    {
+      "name": "chromium card refresh preserves title and close focus; missing row fallback",
+      "status": "PASS",
+      "evidence": {
+        "focus": "find",
+        "titleAndClosePreserved": true
+      }
+    },
+    {
+      "name": "chromium search card returns to search after scenario refresh",
+      "status": "PASS",
+      "evidence": {
+        "id": "CA0105009",
+        "focus": "find"
+      }
+    },
+    {
+      "name": "chromium plan updates coalesce and keep focus",
+      "status": "PASS",
+      "evidence": {
+        "messages": [
+          "Plan updated. Budget $500M; 78 systems funded; 365,663 modeled people reached."
+        ],
+        "active": "lam",
+        "status": "<p id=\"resultStatus\" class=\"sr-only\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">Plan updated. Budget $500M; 78 systems funded; 365,663 modeled people reached.</p>"
+      }
+    },
+    {
+      "name": "chromium scenario completion announces once with no progress flooding",
+      "status": "PASS",
+      "evidence": {
+        "messages": [
+          "Cost scenarios complete. 2 of 4 funded systems were selected in at least 80% of 40 scenarios."
+        ],
+        "active": "runScen",
+        "visible": "2 of 4 funded systems were chosen in at least 80% of 40 scenarios. Open a system to see its count."
+      }
+    },
+    {
+      "name": "chromium cancelled scenarios do not announce stale completion",
+      "status": "PASS",
+      "evidence": {
+        "messages": [
+          "Cost scenarios cancelled. Plan updated. Budget $500M; 90 systems funded; 354,755 modeled people reached."
+        ],
+        "visible": "Controls changed. Run cost scenarios for this plan."
+      }
+    },
+    {
+      "name": "chromium tab linkage and skip path",
+      "status": "PASS",
+      "evidence": [
+        {
+          "selected": "true",
+          "controls": "tabbody",
+          "id": "tab-spot",
+          "labelledby": "tab-spot"
+        },
+        {
+          "selected": "true",
+          "controls": "tabbody",
+          "id": "tab-gaps",
+          "labelledby": "tab-gaps"
+        },
+        {
+          "selected": "true",
+          "controls": "tabbody",
+          "id": "tab-plan",
+          "labelledby": "tab-plan"
+        }
+      ]
+    },
+    {
+      "name": "chromium 320px axe and layout proxies",
+      "status": "PASS",
+      "evidence": {
+        "layouts": [
+          {
+            "width": 1100,
+            "scrollWidth": 1100
+          },
+          {
+            "width": 1024,
+            "scrollWidth": 1024
+          },
+          {
+            "width": 960,
+            "scrollWidth": 960
+          },
+          {
+            "width": 900,
+            "scrollWidth": 900
+          },
+          {
+            "width": 640,
+            "scrollWidth": 640
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320
+          }
+        ],
+        "scan": {
+          "label": "chromium-320px",
+          "axe": "4.11.1",
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "nodes": 1
+            },
+            {
+              "id": "color-contrast",
+              "nodes": 537
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "chromium no uncaught app errors",
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "name": "chromium live 3D layout at intermediate/narrow widths and long labels",
+      "status": "PASS",
+      "evidence": {
+        "allocationFeatures": 1062,
+        "layouts": [
+          {
+            "width": 900,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 52.03125,
+                "y": 1311.234375,
+                "right": 211.28125,
+                "bottom": 1344.734375,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 900
+            }
+          },
+          {
+            "width": 900,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 52.03125,
+                "y": 1311.234375,
+                "right": 211.28125,
+                "bottom": 1344.734375,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 900
+            }
+          },
+          {
+            "width": 920,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 352.546875,
+                "y": 1039.046875,
+                "right": 511.796875,
+                "bottom": 1072.546875,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 920
+            }
+          },
+          {
+            "width": 920,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 352.546875,
+                "y": 1039.046875,
+                "right": 511.796875,
+                "bottom": 1072.546875,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 920
+            }
+          },
+          {
+            "width": 960,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 355.015625,
+                "y": 1030.25,
+                "right": 514.265625,
+                "bottom": 1063.75,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 960
+            }
+          },
+          {
+            "width": 960,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 355.015625,
+                "y": 1030.25,
+                "right": 514.265625,
+                "bottom": 1063.75,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 960
+            }
+          },
+          {
+            "width": 1000,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 357.5,
+                "y": 908.296875,
+                "right": 516.75,
+                "bottom": 941.796875,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1000
+            }
+          },
+          {
+            "width": 1000,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 357.5,
+                "y": 908.296875,
+                "right": 516.75,
+                "bottom": 941.796875,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1000
+            }
+          },
+          {
+            "width": 1040,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 359.9375,
+                "y": 921.390625,
+                "right": 519.1875,
+                "bottom": 954.890625,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1040
+            }
+          },
+          {
+            "width": 1040,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 359.9375,
+                "y": 921.390625,
+                "right": 519.1875,
+                "bottom": 954.890625,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1040
+            }
+          },
+          {
+            "width": 1100,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 363.625,
+                "y": 939.359375,
+                "right": 522.875,
+                "bottom": 972.859375,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1100
+            }
+          },
+          {
+            "width": 1100,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 363.625,
+                "y": 939.359375,
+                "right": 522.875,
+                "bottom": 972.859375,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1100
+            }
+          },
+          {
+            "width": 1440,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 380,
+                "y": 967.59375,
+                "right": 539.25,
+                "bottom": 1001.09375,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1440
+            }
+          },
+          {
+            "width": 1440,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 380,
+                "y": 967.59375,
+                "right": 539.25,
+                "bottom": 1001.09375,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 1440
+            }
+          },
+          {
+            "width": 640,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 43.90625,
+                "y": 1400.328125,
+                "right": 203.15625,
+                "bottom": 1433.828125,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 640
+            }
+          },
+          {
+            "width": 640,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 43.90625,
+                "y": 1400.328125,
+                "right": 203.15625,
+                "bottom": 1433.828125,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 640
+            }
+          },
+          {
+            "width": 390,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 38,
+                "y": 1722.140625,
+                "right": 197.25,
+                "bottom": 1755.640625,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 390
+            }
+          },
+          {
+            "width": 390,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 38,
+                "y": 1722.140625,
+                "right": 197.25,
+                "bottom": 1755.640625,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 390
+            }
+          },
+          {
+            "width": 320,
+            "long": false,
+            "rects": {
+              "view": {
+                "x": 38,
+                "y": 1921.140625,
+                "right": 197.25,
+                "bottom": 1954.640625,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 320
+            }
+          },
+          {
+            "width": 320,
+            "long": true,
+            "rects": {
+              "view": {
+                "x": 38,
+                "y": 1921.140625,
+                "right": 197.25,
+                "bottom": 1954.640625,
+                "width": 159.25,
+                "height": 33.5
+              },
+              "summary": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "hud": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "nav": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "map": {
+                "x": 0,
+                "y": 0,
+                "right": 0,
+                "bottom": 0,
+                "width": 0,
+                "height": 0
+              },
+              "page": 320
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "chromium 3D budget value text while focused",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at /workspace/XylemProject/tests/accessibility_browser.cjs:140:86\n    at async check (/workspace/XylemProject/tests/accessibility_browser.cjs:14:83)\n    at async /workspace/XylemProject/tests/accessibility_browser.cjs:137:2"
+    }
+  ],
+  "scans": [
+    {
+      "label": "chromium-default",
+      "axe": "4.11.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 493
+        }
+      ]
+    },
+    {
+      "label": "chromium-expanded",
+      "axe": "4.11.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 495
+        }
+      ]
+    },
+    {
+      "label": "chromium-method",
+      "axe": "4.11.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 28
+        }
+      ]
+    },
+    {
+      "label": "chromium-320px",
+      "axe": "4.11.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 537
+        }
+      ]
+    }
+  ],
+  "browsers": [
+    {
+      "channel": "chromium",
+      "version": "156.0.8078.79"
+    }
+  ],
+  "finished": "2026-12-25T01:31:27.289Z",
+  "summary": {
+    "passed": 15,
+    "failed": 1
+  }
+}

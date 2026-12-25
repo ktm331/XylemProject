@@ -15,6 +15,9 @@ The integration branch starts from draft PR head `1c6a49d3ede88a11c0cec0eb2c7723
 | Python historical and current tests | 117 pass, 3 skip, 2 fail | 120 pass, 3 skip, 2 fail. Two known provenance checks need the original archive and fingerprint |
 | Portfolio solver | Bounded reference up to 20 | 30 comparisons with exhaustive reference, plus program, schedule, required, excluded and infeasibility cases |
 | Stalled or failed maps | Not reported in draft | Three forced scenarios passed, preserving the current default allocation and CSV |
+| Classic release browser suite | Pending browser QA | 23 Chromium checks pass. The 3D overlay check uses a deterministic synthetic basemap with terrain disabled. |
+| Historical and current classic CSV parity | Historical fixture exports | 59 archived and freshly exported files independently checked in the Python optimizer |
+| Accessibility automation | Existing suite | 15 pass, 1 fail in full run. No automated violations on default, expanded, Methods, and 320 px scans. Live 3D layout passed, but keyboard focus was not retained in the 3D budget check following the viewport sweep. |
 | V2 browser smoke | Not reported in draft | Pass in Chromium and tested widths 1440, 1024, 768, 390 and 320 |
 | Daggett and Terrace workflow | Missing | Pass in Chromium. Real evidence packet, cancellation, receipt export and reload, concurrent IndexedDB write, custom registry import through project creation, and corridor profile and GeoJSON export using synthetic input. |
 
@@ -33,16 +36,18 @@ node --test tests/funding-review.test.cjs tests/system-labels.test.cjs tests/v2-
 python -m pytest tests -q
 node audit/three-system-case-study/reproduce.cjs
 node tools/evaluate_funding_review.cjs --current
+python tests/v2_srf_preview_test.py
 node tools/benchmark_v21.mjs
 ```
 
-For Chromium QA, start the local app and set `XYLEM_QA_URL=http://127.0.0.1:3000`, `XYLEM_CHROMIUM=/usr/bin/chromium` and `XYLEM_QA_OUT` to an evidence directory outside the sealed app. Install Playwright for Python and Node as appropriate, then run the following. The offline option checks legacy functionality using saved maps where possible.
+For Chromium QA, start the local app and set `XYLEM_QA_URL=http://127.0.0.1:3000`, `XYLEM_CHROMIUM=/usr/bin/chromium` and `XYLEM_QA_OUT` to an evidence directory outside the sealed app. Install Playwright for Python and Node as appropriate. For accessibility, point `XYLEM_AXE` at a local axe-core distribution and set `XYLEM_A11Y_OUT` to an evidence directory. Run the following. The offline option uses saved allocation data and a synthetic basemap for the 3D synchronization check. Live third-party terrain and imagery performance are not a release claim.
 
 ```sh
 python tests/v2_browser_smoke.py
 python tests/v21_browser.py
 node tests/project-pricing-browser.cjs
 node tests/release_map_failures.cjs
+node tests/accessibility_browser.cjs
 XYLEM_QA_OFFLINE_MAPS=1 node tests/release_browser.cjs
 ```
 
@@ -59,3 +64,7 @@ The synthetic Node/Linux portfolio benchmark solved 100, 500, 1,062 and 2,000 ca
 - Funding walkthrough before and after. [East Orosi on the draft](screenshots/before-funding.png) · [London on the integration branch](screenshots/after-funding.png)
 - Daggett acceptance evidence. [Alternatives](screenshots/daggett-alternatives-desktop.png) · [Mobile report](screenshots/daggett-report-390.png) · [Saved run receipt](daggett-receipt.json)
 - Map failure timings and CSV reconciliation. [Forced-failure receipt](map-failures.json)
+
+[Classic Chromium check receipt](classic-browser-suite.json) · [Historical and current CSV verification](csv-python-parity.json)
+
+[Accessibility check receipt](accessibility-checks.json)

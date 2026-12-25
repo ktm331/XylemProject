@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-25T01:25:19.022Z",
+  "started": "2026-12-25T01:30:11.838Z",
   "checks": [
     {
       "name": "chromium default 100M CSV/display",
@@ -436,8 +436,18 @@
     },
     {
       "name": "chromium map colors synchronize and routes agree",
-      "status": "FAIL",
-      "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /workspace/XylemProject/tests/release_browser.cjs:173:16\n    at async check (/workspace/XylemProject/tests/release_browser.cjs:15:132)\n    at async /workspace/XylemProject/tests/release_browser.cjs:163:3"
+      "status": "PASS",
+      "evidence": {
+        "on": {
+          "two": 4,
+          "three": 4
+        },
+        "off": {
+          "two": 0,
+          "three": 0
+        },
+        "fixture": true
+      }
     },
     {
       "name": "chromium invalid shared controls normalize",
@@ -465,7 +475,7 @@
       "name": "chromium desktop screenshot and map load",
       "status": "PASS",
       "evidence": {
-        "canvas": 1,
+        "canvas": 0,
         "status": "2D basemap unavailable. Saved system boundaries, allocations and CSV export remain available.",
         "allocationFeatures": 0,
         "allBackgroundRequestsIdle": false
@@ -561,50 +571,6 @@
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "https://tiles.openfreemap.org/styles/liberty",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/10/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/10/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/9/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/11/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/9/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/11/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/8/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/12/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/8/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/12/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
             "url": "https://tile.openstreetmap.org/6/10/24.png",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
@@ -693,11 +659,11 @@
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "url": "https://tiles.openfreemap.org/styles/liberty",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
@@ -742,6 +708,50 @@
           },
           {
             "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
@@ -1029,6 +1039,174 @@
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
+            "url": "https://tile.openstreetmap.org/8/41/98.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/42/98.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/41/99.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/42/99.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/41/97.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/42/97.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/40/98.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/43/98.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/40/99.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/43/99.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/41/100.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/42/100.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/40/97.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/43/97.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/40/100.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/43/100.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/39/98.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/44/98.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/39/99.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/44/99.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/39/97.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/44/97.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/39/100.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/8/44/100.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/82/197.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/83/197.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/82/196.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/83/196.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/82/198.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/83/198.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/81/197.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/84/197.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/81/196.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/84/196.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/81/198.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/84/198.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/80/197.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/85/197.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/80/196.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/85/196.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/80/198.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/9/85/198.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
             "url": "https://tile.openstreetmap.org/6/10/24.png",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
@@ -1117,11 +1295,163 @@
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tiles.openfreemap.org/styles/liberty",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
             "url": "https://tile.openstreetmap.org/6/10/25.png",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
             "url": "https://tile.openstreetmap.org/6/9/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/9/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/11/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/24.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/8/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/12/25.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/21/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/21/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/20/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/22/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/20/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/22/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/21/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/21/51.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/20/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/22/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/20/51.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/22/51.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/19/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/23/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/19/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/23/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/19/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/23/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/19/51.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/23/51.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/18/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/24/49.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/18/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/24/50.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/18/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/24/48.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/18/51.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/7/24/51.png",
+            "error": "net::ERR_INTERNET_DISCONNECTED"
+          },
+          {
+            "url": "https://tile.openstreetmap.org/6/10/24.png",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
@@ -1173,47 +1503,7 @@
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
-            "url": "https://tile.openstreetmap.org/6/10/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/9/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/11/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/9/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/11/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/8/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/12/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/8/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/12/25.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/10/24.png",
-            "error": "net::ERR_INTERNET_DISCONNECTED"
-          },
-          {
-            "url": "https://tile.openstreetmap.org/6/10/24.png",
+            "url": "https://tiles.openfreemap.org/styles/liberty",
             "error": "net::ERR_INTERNET_DISCONNECTED"
           },
           {
@@ -1400,9 +1690,9 @@
   "limitations": [
     "Mobile viewport/touch emulation only; physical iOS/Safari and screen readers not tested."
   ],
-  "finished": "2026-12-25T01:26:36.440Z",
+  "finished": "2026-12-25T01:31:31.829Z",
   "summary": {
-    "passed": 22,
-    "failed": 1
+    "passed": 23,
+    "failed": 0
   }
 }
