@@ -3,16 +3,18 @@
   "legacy_build": "5b2c1b81d601f303f3330b4035a90ff3fcbae4b263b1a7c5fc13e270d9ddf9e0",
   "snapshot_id": "a5c732f77491f35f70bd510bbc30058e6a7232c0eb6bd694ba9ce30f3c50809d",
   "sha256": {
-    "atlas.css": "7943453b022018fe565b9f481863de973f3b9f916a1403906275c9425656cc01",
-    "domain.mjs": "39f633386bb0333084798c21257d3edda31e8808564212c087757391ab138298",
-    "index.html": "acdf021341259c325020eff926e5da6ba10e7b9ad9d989e91ba3c4e4ead6f5c3",
+    "atlas.css": "0fb48792105182a429d9cdb8789dd3962d2af924682d2e2c88c19fbf7574064c",
+    "domain.mjs": "54b9f97f561f7135256a52100b30e51cf73307240affec4252ced911101dba65",
+    "imports.mjs": "096c85af12ecde8741d02f4e87a5199bb0bbcf1029e8f93eb920ac59c89341f2",
+    "index.html": "adb899c74e428b6328f566113e53c7cb7980c4deb510c5c25bdb5b0b6c8fcc49",
     "portfolio.mjs": "4d58967a78b2291d85d775c875d2d146574b649e3adecc8ca219813ebcbb8078",
+    "storage.mjs": "436c04371b54fec870464bd4ab407e741384d7b1b90e82c0e38e01eec0dc2dca",
     "vendor/highs/LICENSE": "9f8d8dcf27789ac59c0d7c732d6682f148804a5e99d83e9f207d6c1882b98bfa",
     "vendor/highs/README.md": "e54cdfa0ee4434ff8e259628dba6bb5d00e989d17fe62339ea0149ab8a9383d1",
     "vendor/highs/highs.mjs": "2ff9053ac85e9474a4ad9b373c5ed85b71e3c49c549b61d4551301debb6bbaf5",
     "vendor/highs/highs.wasm": "6d9b2ac11cf8e748df49ad1a55866dcc41ebf0669a907b4c7193fbeaa9cfe708",
     "worker.mjs": "eb3059136ea548fdf2ccac615f6013cd1ffc19843f7b4f8f77bd9140ebec63ca",
-    "workspace.mjs": "432bbdddff242eb5def43fa82f16314eea0f09b45e77f86e6dd31804bbd92e57"
+    "workspace.mjs": "56434e25fe6bbf2d0c2d40896b45ce1d834386303ab2fe9900cade60f737e160"
   },
-  "id": "515dde1f19b2a094f8c5d854227691649796bc177b92e7eedae027752ab46276"
+  "id": "d94956759f05986073f158be656e71c009d3a0d2d087d5ebeb67cc8c3ccab29c"
 }

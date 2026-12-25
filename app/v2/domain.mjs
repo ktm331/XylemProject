@@ -25,7 +25,7 @@ export function emptyStore(snapshotId, records) {
   })),agreements:[],audit:[],scenarios:[],queue:[],views:[]};
 }
 export function validateStore(s, ids, snapshotId) {
-  assert(s && s.version===VERSION && s.snapshotId===snapshotId,'Workspace version or snapshot mismatch.');
+  assert(s && [VERSION,2].includes(s.version) && s.snapshotId===snapshotId,'Workspace version or snapshot mismatch.');
   for(const k of ['projects','agreements','audit','scenarios','queue','views']) assert(Array.isArray(s[k]),'Missing '+k);
   assert(s.projects.length<=10000 && s.agreements.length<=10000,'Workspace too large.');
   assert(unique(s.projects.map(p=>p.id)),'Duplicate project IDs.');
@@ -63,7 +63,7 @@ export function validateStore(s, ids, snapshotId) {
     }
   }
   assert(s.queue.every(id=>ids.has(id))&&unique(s.queue),'Invalid review queue.');
-  assert(s.views.every(v=>v&&nonempty(v.name,80)&&v.filter&&typeof v.filter.query==='string'&&['all','failing','risk'].includes(v.filter.status)&&typeof v.filter.county==='string'&&['all','small','large'].includes(v.filter.size)&&['all','recorded','unknown'].includes(v.filter.evidence)&&['name','population','cost'].includes(v.filter.order)),'Invalid saved filter view.');
+  assert(s.views.every(v=>v&&nonempty(v.name,80)&&v.filter&&typeof v.filter.query==='string'&&['all','failing','risk','unknown'].includes(v.filter.status)&&typeof v.filter.county==='string'&&['all','small','large'].includes(v.filter.size)&&['all','recorded','unknown'].includes(v.filter.evidence)&&['name','population','cost'].includes(v.filter.order)),'Invalid saved filter view.');
   assert(unique(s.scenarios.map(r=>r.scenarioHash)),'Duplicate scenario receipts.');
   for(const r of s.scenarios) {
     assert(r&&[MODEL,HISTORICAL_MODEL].includes(r.model)&&typeof r.inputs?.snapshotId==='string'&&r.inputs?.model===r.model&&isMoney(r.inputs.budget)&&Array.isArray(r.inputs.candidates)&&r.result&&Array.isArray(r.result.ids)&&isMoney(r.result.cost)&&r.result.cost<=r.inputs.budget&&finite(r.result.score)&&r.result.greedy&&Array.isArray(r.result.greedy.ids)&&/^[a-f0-9]{64}$/.test(r.scenarioHash)&&/^[a-f0-9]{64}$/.test(r.resultHash),'Invalid scenario receipt.');

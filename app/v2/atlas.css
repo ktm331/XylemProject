@@ -5,3 +5,8 @@
 @media print{.rail,.topbar,.pagehead,footer,.no-print,#toast{display:none!important}.shell{display:block}main{padding:0}.panel{border:none}.report{max-width:none}.table th{position:static}.datawrap{overflow:visible;max-height:none}}
 
 @media(pointer:coarse){button,.btn,.navlink{min-height:44px}}
+
+#workspaceSelect{max-width:14rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 9px}
+#runForm .wide{display:grid;gap:.35rem;margin-block:.5rem}
+#runForm textarea{width:100%;min-height:7rem}
+@media(max-width:540px){#workspaceSelect{max-width:8rem}.topbar .snapshot{max-width:9rem}#runForm .inline{display:inline-flex}}
